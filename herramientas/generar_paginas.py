@@ -11,7 +11,7 @@ URL = "https://yuribiardo-utec.github.io/ARCO-UM-CAF.github.io/"
 FLECHA = '<svg viewBox="0 0 16 12" aria-hidden="true"><path d="M1 6h13M9 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>'
 
 PLANTILLA = """<!DOCTYPE html>
-<html lang="es" data-raiz="../">
+<html lang="es" data-raiz="{r}">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -26,29 +26,29 @@ PLANTILLA = """<!DOCTYPE html>
 <meta property="og:url" content="{url}trabajos/{archivo}">
 <meta property="og:image" content="{url}assets/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="../assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/estilos.css">
+<link rel="icon" href="{r}assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="{r}assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{r}assets/css/estilos.css">
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
 <header class="encabezado">
   <div class="contenedor">
-    <a class="monograma" href="../index.html" aria-label="Yuri Martín Biardo, inicio">YMB</a>
+    <a class="monograma" href="{r}index.html" aria-label="Yuri Martín Biardo, inicio">YMB</a>
     <nav class="nav" aria-label="Principal">
-      <a href="../index.html">Inicio</a>
-      <a href="../index.html#proyectos" aria-current="page">Proyectos</a>
-      <a href="../index.html#contacto">Contacto</a>
+      <a href="{r}index.html">Inicio</a>
+      <a href="{r}index.html#proyectos" aria-current="page">Proyectos</a>
+      <a href="{r}index.html#contacto">Contacto</a>
     </nav>
   </div>
 </header>
 
 <main id="contenido" class="contenedor">
-  <a class="volver" href="../index.html#proyectos">{flecha} Volver al inicio</a>
+{arriba}
 
   <section class="cabecera cabecera--{color}" aria-labelledby="titulo">
     <div>
-      <p class="antetitulo">{antetitulo}</p>
+      {antetitulo}
       <h1 id="titulo">{h1}</h1>
       <p>{bajada}</p>
       {datos}
@@ -58,7 +58,7 @@ PLANTILLA = """<!DOCTYPE html>
 
 {cuerpo}
 
-  <a class="volver" href="../index.html#proyectos">{flecha} Volver al inicio</a>
+{abajo}
 </main>
 
 <footer class="pie">
@@ -67,8 +67,8 @@ PLANTILLA = """<!DOCTYPE html>
     <span>Yuri Martín Biardo, <span data-anio>2026</span></span>
   </div>
 </footer>
-<script src="../assets/js/datos.js"></script>
-<script src="../assets/js/app.js"></script>
+<script src="{r}assets/js/datos.js"></script>
+<script src="{r}assets/js/app.js"></script>
 </body>
 </html>
 """
@@ -171,13 +171,13 @@ PAGINAS = [
          titulo_pag="Ciencia de Datos e Inteligencia Artificial",
          desc="Proyectos de la Especialización en Ciencia de Datos e Inteligencia Artificial (UTEC en colaboración con MIT).",
          antetitulo="Especialización", h1="Ciencia de Datos e Inteligencia Artificial",
-         bajada="Proyectos desarrollados en la especialización dictada por UTEC en colaboración con el Massachusetts Institute of Technology. Cada uno recorre el ciclo completo: problema, datos, modelado y comunicación de resultados.",
+         bajada="Proyectos desarrollados en la especialización dictada por UTEC en colaboración con el Massachusetts Institute of Technology. Cada uno recorre el ciclo completo: problema, datos, modelado y comunicación de resultados. Elegí un proyecto para ver su ficha completa.",
          datos=datos([("Institución", "UTEC en colaboración con MIT"), ("Estado", "Finalizada")]),
-         cuerpo='  <div data-render="grupos" data-coleccion="ciencia-datos"></div>'),
+         cuerpo='  <div class="areas galeria" data-render="galeria"></div>'),
     dict(archivo="educacion-tecnologica.html", color="arena", ilustracion="libro-geometria",
-         titulo_pag="Educación Tecnológica Profesional Superior",
-         desc="Trabajos de la Especialización en Educación Tecnológica Profesional Superior (UTEC), organizados por unidad curricular.",
-         antetitulo="Especialización", h1="Educación Tecnológica Profesional Superior",
+         titulo_pag="Educación Superior Tecnológica Profesional",
+         desc="Trabajos de la Especialización en Educación Superior Tecnológica Profesional (UTEC), organizados por unidad curricular.",
+         antetitulo="Especialización", h1="Educación Superior Tecnológica Profesional",
          bajada="Ensayos, investigación, propuestas didácticas y de evaluación elaborados en la especialización, organizados por unidad curricular.",
          datos=datos([("Institución", "UTEC, formación binacional"), ("Estado", "En curso, etapa final")]),
          cuerpo='  <div data-render="grupos" data-coleccion="educacion-tecnologica" data-indice="si"></div>'),
@@ -186,7 +186,7 @@ PAGINAS = [
          desc="UNI+ es un plugin de Moodle que combina indicadores académicos con asistencia de IA para el seguimiento estudiantil. Piloto SEGIB Lab UniversitarIA con UTEC y UBA.",
          antetitulo="Tecnología educativa", h1="UNI+",
          bajada="Seguimiento académico asistido por inteligencia artificial en Moodle. La IA asiste y el docente decide.",
-         datos=datos([("Marco", "SEGIB, Lab UniversitarIA"), ("Instituciones", "UTEC y UBA"), ("Versión", "0.2.0 beta"), ("Sitio", '<a href="https://yurimartin01-uni.github.io/uni-mas/" target="_blank" rel="noopener">yurimartin01-uni.github.io/uni-mas</a>')]),
+         datos=datos([("Marco", "SEGIB, Lab UniversitarIA"), ("Instituciones", "UTEC y UBA"), ("Versión", "0.2.0 beta"), ("Sitio", '<a href="https://yurimartin01-uni.github.io/uni-mas/" target="_blank" rel="noopener noreferrer">yurimartin01-uni.github.io/uni-mas</a>')]),
          cuerpo='  <div data-render="entradas" data-coleccion="uni-mas"></div>'),
     dict(archivo="arco.html", color="verde", ilustracion="edificios-circular",
          titulo_pag="ARCO: Acelerador de Reciclaje Colaborativo en Origen",
@@ -199,13 +199,49 @@ PAGINAS = [
          titulo_pag="Del Tecnólogo Industrial Mecánico al grado universitario",
          desc="Investigación en curso: posibilidades de continuidad hacia carreras de grado desde el Tecnólogo Industrial Mecánico (2017–2026).",
          antetitulo="Investigación en curso", h1="Del Tecnólogo Industrial Mecánico al grado universitario",
-         bajada="«Posibilidades de continuidad hacia carreras de grado desde el Tecnólogo Industrial Mecánico: configuración formal y legibilidad para sus egresados (2017–2026)». Especialización en Educación Tecnológica Profesional Superior, UTEC.",
+         bajada="«Posibilidades de continuidad hacia carreras de grado desde el Tecnólogo Industrial Mecánico: configuración formal y legibilidad para sus egresados (2017–2026)». Especialización en Educación Superior Tecnológica Profesional, UTEC.",
          datos="", cuerpo=INV_CUERPO),
 ]
 
-(RAIZ / "trabajos").mkdir(exist_ok=True)
+import json, subprocess
+
+def cargar_datos():
+    js = "global.window={};require(process.argv[1]);process.stdout.write(JSON.stringify(window.PORTAFOLIO))"
+    return json.loads(subprocess.run(["node", "-e", js, str(RAIZ / "assets/js/datos.js")], capture_output=True, text=True, check=True).stdout)
+
+def migas(r, items):
+    li = "".join(f'<li><a href="{u}">{n}</a></li>' if u else f'<li aria-current="page">{n}</li>' for n, u in items)
+    return f'  <nav class="migas" aria-label="Ruta de navegación"><ol>{li}</ol></nav>'
+
+def volver(r, href="index.html#proyectos", texto="Volver al inicio"):
+    return f'  <a class="volver" href="{r}{href}">{FLECHA} {texto}</a>'
+
+def escribir(ruta, **kw):
+    r = kw.pop("r")
+    html = PLANTILLA.format(url=URL, flecha=FLECHA, r=r, **kw)
+    (RAIZ / "trabajos" / ruta).write_text(html, encoding="utf-8")
+    print("generada", ruta)
+
+(RAIZ / "trabajos" / "ciencia-datos").mkdir(parents=True, exist_ok=True)
 for p in PAGINAS:
-    html = PLANTILLA.format(url=URL, flecha=FLECHA,
-                            **{**p, "ilustracion": ilus(p["ilustracion"])})
-    (RAIZ / "trabajos" / p["archivo"]).write_text(html, encoding="utf-8")
-    print("generada", p["archivo"])
+    r = "../"
+    if p["archivo"] == "ciencia-datos.html":
+        arriba = migas(r, [("Inicio", "../index.html"), ("Ciencia de Datos e IA", "")])
+    else:
+        arriba = volver(r)
+    escribir(p["archivo"], r=r, arriba=arriba, abajo=volver(r),
+             **{**p, "antetitulo": f'<p class="antetitulo">{p["antetitulo"]}</p>', "ilustracion": ilus(p["ilustracion"])})
+
+# Nivel 3: una página por proyecto de Ciencia de Datos
+D = cargar_datos()
+for pr in D["ciencia-datos"]["proyectos"]:
+    r = "../../"
+    pares = [(k, v) for k, v in [("Autoría", pr.get("autoria")), ("Año", pr.get("anio")), ("Curso", pr.get("marco"))] if v]
+    escribir(f'ciencia-datos/{pr["slug"]}.html', r=r, archivo=f'ciencia-datos/{pr["slug"]}.html', color="azul cabecera--ficha",
+             titulo_pag=pr["titulo"], desc=pr["corto"], h1=pr["titulo"], bajada=pr["corto"],
+             antetitulo=f'<p class="proyecto__num">Proyecto {pr["numero"]}</p>',
+             datos=datos(pares),
+             ilustracion=f'<img src="../../assets/svg/{pr["ilustracion"]}.svg" alt="" width="320" height="240">',
+             cuerpo=f'  <div class="ficha" data-render="proyecto" data-slug="{pr["slug"]}"></div>',
+             arriba=migas(r, [("Inicio", "../../index.html"), ("Ciencia de Datos e IA", "../ciencia-datos.html"), (pr["titulo"], "")]),
+             abajo=volver(r, "trabajos/ciencia-datos.html", "Volver a la galería de proyectos"))

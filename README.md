@@ -15,7 +15,8 @@ python3 -m http.server 8000
 ```
 index.html                    Página principal
 trabajos/                     Páginas internas (una por área)
-  ciencia-datos.html
+  ciencia-datos.html          Galería de proyectos de Ciencia de Datos
+  ciencia-datos/<slug>.html   Página individual de cada proyecto (URL para compartir)
   educacion-tecnologica.html
   uni-mas.html
   arco.html
@@ -25,12 +26,23 @@ assets/js/app.js              Dibuja los contenidos de datos.js en las páginas
 assets/css/estilos.css        Estilos y colores
 assets/svg/                   Ilustraciones de las tarjetas
 assets/img/                   Foto, favicon e imagen para redes (og.png)
+assets/docs/                  CV en PDF (la ruta se define en datos.js, persona.cv)
 assets/fonts/                 Tipografía Manrope (licencia OFL)
 herramientas/                 Generador de las páginas internas y de las ilustraciones
 *.html, *.csv, *.ipynb        Proyectos originales de Ciencia de Datos (no mover: hay enlaces externos)
 ```
 
-## Agregar un trabajo
+## Agregar un proyecto de Ciencia de Datos
+
+1. En `assets/js/datos.js`, dentro de `"ciencia-datos".proyectos`, copiá un proyecto y cambiá `slug`, `numero`, `titulo`, `corto`, `claves` y el resto de los campos.
+2. En `recursos` listá solo archivos que existan. Tipos: `resumen`, `informe`, `notebook`, `dataset`, `dashboard`, `visualizacion`, `codigo`, `otro`. `ver` abre el recurso y `descargar` ofrece la descarga.
+3. Corré `python3 herramientas/generar_paginas.py`: crea `trabajos/ciencia-datos/<slug>.html`. La galería y la navegación entre proyectos se actualizan solas.
+
+## Cambiar el CV
+
+Reemplazá `assets/docs/CV_Yuri_Martin_Biardo.pdf` por el nuevo archivo con el mismo nombre, o cambiá `persona.cv` en `datos.js` por otra ruta o un enlace público. Si `persona.cv` queda vacío, los botones de CV se ocultan.
+
+## Agregar un trabajo (Educación y otras áreas)
 
 1. Abrí `assets/js/datos.js`.
 2. Buscá el área (`"ciencia-datos"`, `"educacion-tecnologica"`, etc.) y el grupo o la unidad curricular.

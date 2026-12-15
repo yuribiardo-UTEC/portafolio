@@ -123,3 +123,113 @@ def city():
 for name, fn in [("superficie", surface), ("libro-geometria", book), ("red-nodos", network), ("edificios-circular", city)]:
     open(f"{OUT}/{name}.svg", "w").write(fn())
 print("ok")
+
+# =================== Ciencia de Datos: ilustraciones por proyecto ===================
+import random
+
+def cd_nlp():
+    """Tokens -> vectores de embedding -> capas de red."""
+    C = "#1E40C8"; L = "#5B8DEF"; b = []
+    toks = [("la", 30), ("tarjeta", 62), ("cobro", 112), ("deuda", 156)]
+    for i, (w, x) in enumerate([("la", 0), ("tarjeta", 0), ("cobró", 0), ("doble", 0)]):
+        y = 40 + i * 44
+        b.append(f'<rect x="14" y="{y}" width="58" height="24" rx="5" fill="#fff" stroke="{C}" stroke-width="1"/>')
+        b.append(f'<text x="43" y="{y+16}" text-anchor="middle" font-family="Manrope,Arial,sans-serif" font-size="11" fill="{C}">{w}</text>')
+        b.append(f'<path d="M72 {y+12}H92" stroke="{C}" stroke-width="1" marker-end="url(#fl)"/>')
+        rnd = random.Random(i + 3)
+        for k in range(6):
+            v = rnd.random()
+            b.append(f'<rect x="{96+k*11}" y="{y+2}" width="10" height="20" fill="{C}" fill-opacity="{0.12+0.7*v:.2f}" stroke="{C}" stroke-width=".5"/>')
+    lay = [(188, [60, 96, 132, 168, 204]), (238, [78, 114, 150, 186]), (288, [96, 132, 168])]
+    outs = [y + 12 for y in [40, 84, 128, 172]]
+    for y0 in outs:
+        for y1 in lay[0][1]:
+            b.append(f'<line x1="162" y1="{y0}" x2="{lay[0][0]}" y2="{y1}" stroke="{L}" stroke-width=".6" opacity=".55"/>')
+    for (x0, ys0), (x1, ys1) in zip(lay, lay[1:]):
+        for y0 in ys0:
+            for y1 in ys1:
+                b.append(f'<line x1="{x0}" y1="{y0}" x2="{x1}" y2="{y1}" stroke="{L}" stroke-width=".6" opacity=".55"/>')
+    for x, ys in lay:
+        for y in ys:
+            b.append(f'<circle cx="{x}" cy="{y}" r="7" fill="#fff" stroke="{C}" stroke-width="1.2"/>')
+    b.append(f'<circle cx="288" cy="132" r="7" fill="{C}"/>')
+    b.append(f'<rect x="174" y="40" width="128" height="184" rx="10" fill="none" stroke="{C}" stroke-width=".8" stroke-dasharray="3 4" opacity=".6"/>')
+    defs = f'<defs><marker id="fl" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L6 3L0 6z" fill="{C}"/></marker></defs>'
+    return svg(defs + "".join(b), title="Tokens, vectores de embedding y capas de una red neuronal")
+
+def cd_co2():
+    """Serie histórica, proyección con banda de incertidumbre y hoja."""
+    C = "#0E5FA8"; b = []
+    x0, x1, y0, y1 = 28, 300, 200, 30
+    b.append(f'<path d="M{x0} {y1-6}V{y0}H{x1+6}" fill="none" stroke="{C}" stroke-width="1.1"/>')
+    for k in range(1, 5):
+        y = y0 - k * 36
+        b.append(f'<line x1="{x0}" y1="{y}" x2="{x1}" y2="{y}" stroke="{C}" stroke-width=".5" stroke-dasharray="2 4" opacity=".5"/>')
+    rnd = random.Random(7); pts_h = []
+    for i in range(31):
+        x = x0 + 6 + i * 6.3
+        y = 170 - i * 2.2 - 8 * math.sin(i / 3.2) - rnd.uniform(-5, 5)
+        pts_h.append((x, y))
+    xs = pts_h[-1][0]; ys = pts_h[-1][1]
+    pr = [(xs + k * 8.5, ys - k * 3.1) for k in range(11)]
+    up = [(x, y - 2.2 * k) for k, (x, y) in enumerate(pr)]; dn = [(x, y + 2.2 * k) for k, (x, y) in enumerate(pr)]
+    b.append(f'<polygon points="{pts(up + dn[::-1])}" fill="#5FB3E6" opacity=".28"/>')
+    b.append(f'<polyline points="{pts(pts_h)}" fill="none" stroke="{C}" stroke-width="2"/>')
+    for x, y in pts_h[::3]:
+        b.append(f'<circle cx="{f(x)}" cy="{f(y)}" r="2.2" fill="#fff" stroke="{C}" stroke-width="1"/>')
+    b.append(f'<polyline points="{pts(pr)}" fill="none" stroke="{C}" stroke-width="2" stroke-dasharray="5 4"/>')
+    b.append(f'<line x1="{f(xs)}" y1="{y1}" x2="{f(xs)}" y2="{y0}" stroke="{C}" stroke-width=".9" stroke-dasharray="3 3"/>')
+    for lbl, x in [("1990", x0 + 6), ("2020", xs), ("2030", pr[-1][0])]:
+        b.append(f'<text x="{f(x)}" y="{y0+16}" text-anchor="middle" font-family="Manrope,Arial,sans-serif" font-size="10" fill="{C}">{lbl}</text>')
+    lx, ly = 70, 52
+    b.append(f'<path d="M{lx} {ly+30} C{lx-4} {ly+6} {lx+14} {ly-10} {lx+40} {ly-12} C{lx+40} {ly+14} {lx+26} {ly+32} {lx} {ly+30}Z" fill="#CDEBF7" stroke="{C}" stroke-width="1.1"/>')
+    b.append(f'<path d="M{lx} {ly+30} C{lx+12} {ly+16} {lx+22} {ly+4} {lx+38} {ly-10}" fill="none" stroke="{C}" stroke-width=".9"/>')
+    b.append(f'<path d="M{lx-6} {ly+38} L{lx} {ly+30}" stroke="{C}" stroke-width="1.1"/>')
+    return svg("".join(b), title="Serie temporal de emisiones con proyección e intervalo")
+
+def cd_roc():
+    """Curva ROC con área sombreada y dos distribuciones superpuestas."""
+    C = "#2D3FC0"; b = []
+    ox, oy, s = 40, 208, 168
+    b.append(f'<path d="M{ox} {oy-s-8}V{oy}H{ox+s+8}" fill="none" stroke="{C}" stroke-width="1.1"/>')
+    b.append(f'<rect x="{ox}" y="{oy-s}" width="{s}" height="{s}" fill="none" stroke="{C}" stroke-width=".5" opacity=".4"/>')
+    b.append(f'<line x1="{ox}" y1="{oy}" x2="{ox+s}" y2="{oy-s}" stroke="{C}" stroke-width=".9" stroke-dasharray="4 4"/>')
+    curve = [(ox + s * u, oy - s * (1 - (1 - u) ** 3.2)) for u in [i / 40 for i in range(41)]]
+    b.append(f'<polygon points="{pts([(ox, oy)] + curve + [(ox + s, oy)])}" fill="#6E8CF2" opacity=".22"/>')
+    b.append(f'<polyline points="{pts(curve)}" fill="none" stroke="{C}" stroke-width="2.2"/>')
+    u = 0.31; px, py = ox + s * u, oy - s * (1 - (1 - u) ** 3.2)
+    b.append(f'<circle cx="{f(px)}" cy="{f(py)}" r="4.5" fill="#fff" stroke="{C}" stroke-width="1.6"/>')
+    b.append(f'<text x="{ox+s*0.55}" y="{oy-s*0.28}" font-family="Manrope,Arial,sans-serif" font-size="12" font-weight="700" fill="{C}">AUC</text>')
+    for mu, col, op in [(0.38, "#9DB0F5", .55), (0.62, C, .35)]:
+        cur = [(220 + 90 * v, 96 - 62 * math.exp(-((v - mu) ** 2) / 0.018)) for v in [i / 50 for i in range(51)]]
+        b.append(f'<polygon points="{pts([(220, 96)] + cur + [(310, 96)])}" fill="{col}" opacity="{op}"/>')
+        b.append(f'<polyline points="{pts(cur)}" fill="none" stroke="{C}" stroke-width="1"/>')
+    b.append(f'<line x1="216" y1="96" x2="314" y2="96" stroke="{C}" stroke-width="1"/>')
+    b.append(f'<line x1="265" y1="26" x2="265" y2="100" stroke="{C}" stroke-width=".9" stroke-dasharray="3 3"/>')
+    return svg("".join(b), title="Curva ROC y distribuciones de dos clases")
+
+def cd_scatter():
+    """Diagrama de dispersión con elipse de correlación y matriz de correlaciones."""
+    C = "#145C9E"; b = []
+    ox, oy, w, h = 30, 206, 180, 168
+    b.append(f'<path d="M{ox} {oy-h-6}V{oy}H{ox+w+6}" fill="none" stroke="{C}" stroke-width="1.1"/>')
+    rnd = random.Random(11)
+    for _ in range(70):
+        x = rnd.gauss(0, 1); y = 0.35 * x + rnd.gauss(0, 0.9)
+        cx = ox + w / 2 + x * 36; cy = oy - h / 2 - y * 34
+        if ox + 4 < cx < ox + w - 2 and oy - h + 2 < cy < oy - 4:
+            b.append(f'<circle cx="{f(cx)}" cy="{f(cy)}" r="3" fill="#5FA8E8" fill-opacity=".55" stroke="{C}" stroke-width=".6"/>')
+    b.append(f'<ellipse cx="{ox+w/2}" cy="{oy-h/2}" rx="78" ry="38" transform="rotate(-20 {ox+w/2} {oy-h/2})" fill="none" stroke="{C}" stroke-width="1" stroke-dasharray="4 3"/>')
+    b.append(f'<line x1="{ox+12}" y1="{oy-h/2+40}" x2="{ox+w-10}" y2="{oy-h/2-38}" stroke="{C}" stroke-width="1.6"/>')
+    n, sz, mx, my = 5, 17, 222, 70
+    rnd = random.Random(5)
+    for i in range(n):
+        for j in range(n):
+            v = 1.0 if i == j else abs(rnd.uniform(0, .6))
+            b.append(f'<rect x="{mx+j*sz}" y="{my+i*sz}" width="{sz-2}" height="{sz-2}" rx="2" fill="{C}" fill-opacity="{0.08+0.8*v:.2f}"/>')
+    b.append(f'<rect x="{mx-4}" y="{my-4}" width="{n*sz+6}" height="{n*sz+6}" rx="5" fill="none" stroke="{C}" stroke-width=".8"/>')
+    return svg("".join(b), title="Diagrama de dispersión y matriz de correlaciones")
+
+for name, fn in [("cd-nlp", cd_nlp), ("cd-co2", cd_co2), ("cd-roc", cd_roc), ("cd-dispersion", cd_scatter)]:
+    open(f"{OUT}/{name}.svg", "w").write(fn())
+print("ok ciencia")
