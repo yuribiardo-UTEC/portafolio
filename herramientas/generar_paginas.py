@@ -186,7 +186,7 @@ PAGINAS = [
          desc="UNI+ es un plugin de Moodle que combina indicadores académicos con asistencia de IA para el seguimiento estudiantil. Labs UniversitarIA (SEGIB), con UTEC, UBA, UFRJ, Universidad de Chile y Universidade da Coruña.",
          antetitulo="Tecnología educativa", h1="UNI+",
          bajada="Seguimiento académico asistido por inteligencia artificial en Moodle. La IA asiste y el docente decide.",
-         datos=datos([("Marco", "SEGIB, Lab UniversitarIA"), ("Universidades", "UTEC, UBA, UFRJ, Universidad de Chile y Universidade da Coruña"), ("Versión", "0.2.0 beta"), ("Sitio", '<a href="https://yurimartin01-uni.github.io/uni-mas/" target="_blank" rel="noopener noreferrer">yurimartin01-uni.github.io/uni-mas</a>')]),
+         datos='<p class="distincion distincion--violeta">Seleccionado por UTEC y SEGIB en el marco del proyecto de innovación pública Labs UniversitarIA</p>' + datos([("Marco", "SEGIB, Lab UniversitarIA"), ("Universidades", "UTEC, UBA, UFRJ, Universidad de Chile y Universidade da Coruña"), ("Versión", "0.2.0 beta"), ("Sitio", '<a href="https://yurimartin01-uni.github.io/uni-mas/" target="_blank" rel="noopener noreferrer">yurimartin01-uni.github.io/uni-mas</a>')]),
          cuerpo='  <div class="tarjetas-uni" data-render="tarjetas" data-coleccion="uni-mas"></div>'),
     dict(archivo="arco.html", color="verde", ilustracion="edificios-circular",
          titulo_pag="ARCO: Acelerador de Reciclaje Colaborativo en Origen",
