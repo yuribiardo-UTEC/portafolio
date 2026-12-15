@@ -359,3 +359,20 @@ details.detalle[open] summary::after { transform: rotate(-135deg) translateY(-1p
   .ficha__nav-sig { text-align: left; }
   .ficha__nav-galeria { justify-self: start; }
 }
+
+/* ---------- UNI+: tres accesos ---------- */
+.tarjetas-uni { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 28px; }
+.tarjeta-uni { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--violeta-borde); border-radius: var(--r-tarjeta); padding: 26px 26px 24px; text-decoration: none; color: var(--marino); transition: transform .25s ease, border-color .25s; }
+.tarjeta-uni:hover { color: var(--marino); border-color: #B9A8EC; transform: translateY(-3px); }
+.tarjeta-uni__cabeza { height: 92px; display: flex; align-items: center; margin-bottom: 14px; }
+.tarjeta-uni__cabeza .recurso__icono { width: 64px; height: 64px; padding: 14px; border-radius: 12px; background: var(--violeta-bg); color: var(--violeta-tx); }
+.tarjeta-uni__logo { width: 180px; height: auto; }
+.tarjeta-uni h2 { font-size: 21px; letter-spacing: -0.025em; margin-bottom: 8px; }
+.tarjeta-uni p { color: var(--marino-2); font-size: 15.5px; line-height: 1.5; margin-bottom: 0; }
+.tarjeta-uni .area__ir { padding-top: 18px; }
+.tarjeta-uni:hover .area__ir svg { transform: translateX(4px); }
+@media (max-width: 860px) { .tarjetas-uni { grid-template-columns: 1fr; } .tarjeta-uni__cabeza { height: 76px; } }
+
+/* ---------- Retrato circular ---------- */
+.retrato img { border-radius: 50%; }
+.retrato__bloque { border-radius: 50%; inset: 16px -18px -18px 16px; }

@@ -126,7 +126,8 @@
     dashboard: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 16v-4M11 16V9M15 16v-6M19 16v-2"/>',
     visualizacion: '<path d="M4 20V4M4 20h16"/><path d="M7 15l4-5 3 3 5-7"/>',
     codigo: '<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>',
-    otro: '<path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5"/>'
+    otro: '<path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5"/>',
+    presentacion: '<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4M8 20h8M7 12l3-3 2 2 4-4"/>'
   };
   var TIPOS = { resumen: "Resumen ejecutivo", informe: "Informe completo", notebook: "Notebook de Python", dataset: "Dataset", dashboard: "Dashboard interactivo", visualizacion: "Visualización", codigo: "Código fuente", otro: "Documento" };
   function icono(t) { return '<svg class="recurso__icono" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + (ICONOS[t] || ICONOS.otro) + "</svg>"; }
@@ -181,6 +182,17 @@
       bloque("Principales resultados", p.resultados ? lista(p.resultados) : "") +
       bloque("Conclusiones", p.conclusiones ? lista(p.conclusiones) : "") +
       bloque("Documentación y recursos", recursos) + nav;
+  };
+
+  render.tarjetas = function (el) {
+    var col = D[el.getAttribute("data-coleccion")]; if (!col) return;
+    el.innerHTML = col.tarjetas.map(function (c) {
+      var ext = externo(c.url);
+      var cabeza = c.logo ? '<img class="tarjeta-uni__logo" src="' + RAIZ + esc(c.logo) + '" alt="UNI+" width="180" height="83">' : icono(c.tipo === "presentacion" ? "presentacion" : c.tipo);
+      return '<a class="tarjeta-uni tarjeta-uni--' + esc(c.tipo) + '" href="' + esc(ruta(c.url)) + '" target="_blank" rel="' + (ext ? "noopener noreferrer" : "noopener") + '">' +
+        '<div class="tarjeta-uni__cabeza">' + cabeza + "</div><h2>" + esc(c.titulo) + "</h2><p>" + esc(c.texto) + "</p>" +
+        '<span class="area__ir">' + esc(c.accion) + " " + FLECHA_D + '</span><span class="sr"> (abre en otra pestaña)</span></a>';
+    }).join("");
   };
 
   document.querySelectorAll("[data-render]").forEach(function (el) {

@@ -317,31 +317,12 @@ window.PORTAFOLIO = {
      UNI+  (entradas por sección; agregar objetos en "entradas")
      ============================================================ */
   "uni-mas": {
-    secciones: [
-      { id: "problema", titulo: "Problema y fundamentación" },
-      { id: "diseno", titulo: "Diseño de la solución" },
-      { id: "desarrollo", titulo: "Desarrollo tecnológico" },
-      { id: "metodologia", titulo: "Metodología y pilotaje" },
-      { id: "presentaciones", titulo: "Presentaciones" },
-      { id: "evolucion", titulo: "Evolución del proyecto" },
-      { id: "documentacion", titulo: "Documentación y demostraciones" }
-    ],
-    entradas: [
-      { seccion: "problema", titulo: "Acompañar a tiempo", texto: "UNI+ busca transformar los datos que ya registra Moodle en información útil para que cada estudiante reciba acompañamiento a tiempo. Su principio es que la IA asiste y el docente decide." },
-      { seccion: "diseno", titulo: "Qué hace el plugin", texto: [
-        "Consolida actividad, rendimiento y entregas por estudiante.",
-        "Calcula un Índice de Seguimiento (IS) que resume la trayectoria y clasifica patrones en niveles de prioridad de atención.",
-        "Genera sugerencias pedagógicas con un modelo de lenguaje y registra las acciones que decide el docente.",
-        "No toma decisiones automáticas, no predice deserción, no asigna puntajes individuales de riesgo y no usa datos sensibles."
-      ] },
-      { seccion: "desarrollo", titulo: "Arquitectura", texto: [
-        "Plugin local de Moodle (local_unimas), versión 0.2.0 beta, para Moodle 4.1 LTS o superior, con licencia GNU GPL v3.",
-        "Backend en PHP con capabilities, configuración administrativa y tareas programadas de Moodle; frontend en HTML, CSS y JavaScript.",
-        "Proveedor de IA configurable (endpoints compatibles con OpenAI, gateway institucional o modelo local) con lista blanca de dominios."
-      ], enlaces: [{ texto: "Repositorio", url: "https://github.com/yurimartin01-UNI/uni-mas", tipo: "repo" }, { texto: "README del plugin", url: "https://github.com/yurimartin01-UNI/uni-mas/blob/main/unimas/README.md", tipo: "repo" }] },
-      { seccion: "metodologia", titulo: "Piloto interuniversitario", fecha: "Mayo a agosto de 2026", texto: "Piloto coordinado por SEGIB en el Lab UniversitarIA, con UTEC (Uruguay) y UBA (Argentina). En consolidación: ajustes técnicos, validaciones en cada universidad, infraestructura de IA, calibración de pesos y umbrales del IS y selección final de cursos." },
-      { seccion: "documentacion", titulo: "Consideraciones técnicas sobre protección de datos", fecha: "Mayo de 2026", texto: "Documento de trabajo preliminar sobre minimización de datos, exclusión de categorías sensibles y marco normativo de Uruguay y Argentina. No es una auditoría ni un dictamen jurídico.", enlaces: [{ texto: "PDF", url: "https://yurimartin01-uni.github.io/uni-mas/assets/UNI_proteccion_datos_aporte_preliminar.pdf", tipo: "doc" }] },
-      { seccion: "documentacion", titulo: "Demo visual", texto: "Video preliminar de 30 segundos grabado en entorno de desarrollo; puede no reflejar la versión final.", enlaces: [{ texto: "Ver video", url: "https://yurimartin01-uni.github.io/uni-mas/assets/video/DemoVisual.mp4", tipo: "video" }] }
+    /* Tres accesos de la página de UNI+. Para cambiar un archivo, reemplazalo
+       en assets/docs/ con el mismo nombre o cambiá "url". */
+    tarjetas: [
+      { tipo: "resumen", titulo: "Resumen publicado", texto: "Síntesis del proyecto en Labs UniversitarIA (SEGIB, 2026): el programa, qué es UNI+, mi rol y el equipo.", url: "assets/docs/UNI-plus_Resumen_Yuri_Martin_Biardo.pdf", accion: "Ver resumen (PDF)" },
+      { tipo: "repo", titulo: "Sitio y repositorio", texto: "Documentación, demo y código abierto del plugin para Moodle.", url: "https://yurimartin01-uni.github.io/uni-mas/", logo: "assets/img/uni-plus-logo.png", accion: "Ir al sitio de UNI+" },
+      { tipo: "presentacion", titulo: "Presentación en el CITEP (UBA)", texto: "Diapositivas del prototipo presentado en el CITEP de la Universidad de Buenos Aires.", url: "assets/docs/UNI-plus_Presentacion_CITEP_UBA.pdf", accion: "Ver presentación (PDF)" }
     ]
   },
 
