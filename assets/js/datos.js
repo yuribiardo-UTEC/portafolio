@@ -322,7 +322,7 @@ window.PORTAFOLIO = {
     tarjetas: [
       { tipo: "resumen", titulo: "Resumen publicado", texto: "Síntesis del proyecto en Labs UniversitarIA (SEGIB, 2026): el programa, qué es UNI+, mi rol y el equipo.", url: "assets/docs/UNI-plus_Resumen_Yuri_Martin_Biardo.pdf", accion: "Ver resumen (PDF)" },
       { tipo: "repo", titulo: "Sitio y repositorio", texto: "Documentación, demo y código abierto del plugin para Moodle.", url: "https://yurimartin01-uni.github.io/uni-mas/", logo: "assets/img/uni-plus-logo.png", accion: "Ir al sitio de UNI+" },
-      { tipo: "presentacion", titulo: "Presentación en el CITEP (UBA)", texto: "Diapositivas del prototipo presentado en el CITEP de la Universidad de Buenos Aires.", url: "assets/docs/UNI-plus_Presentacion_CITEP_UBA.pdf", accion: "Ver presentación (PDF)" }
+      { tipo: "presentacion", titulo: "Presentación en el CITEP (UBA)", texto: "Diapositivas del prototipo presentado en el CITEP de la Universidad de Buenos Aires.", url: "", accion: "Ver presentación (PDF)" } // al subir el PDF: url: "assets/docs/UNI-plus_Presentacion_CITEP_UBA.pdf"
     ]
   },
 

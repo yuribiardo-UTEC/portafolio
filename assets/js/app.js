@@ -186,7 +186,7 @@
 
   render.tarjetas = function (el) {
     var col = D[el.getAttribute("data-coleccion")]; if (!col) return;
-    el.innerHTML = col.tarjetas.map(function (c) {
+    el.innerHTML = col.tarjetas.filter(function (c) { return c.url; }).map(function (c) {
       var ext = externo(c.url);
       var cabeza = c.logo ? '<img class="tarjeta-uni__logo" src="' + RAIZ + esc(c.logo) + '" alt="UNI+" width="180" height="83">' : icono(c.tipo === "presentacion" ? "presentacion" : c.tipo);
       return '<a class="tarjeta-uni tarjeta-uni--' + esc(c.tipo) + '" href="' + esc(ruta(c.url)) + '" target="_blank" rel="' + (ext ? "noopener noreferrer" : "noopener") + '">' +
