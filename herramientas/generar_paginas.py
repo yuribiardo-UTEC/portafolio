@@ -7,7 +7,7 @@ fijo de una página. Los trabajos se editan en assets/js/datos.js.
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
-URL = "https://yuribiardo-utec.github.io/ARCO-UM-CAF.github.io/"
+URL = "https://yuribiardo-utec.github.io/portafolio/"
 FLECHA = '<svg viewBox="0 0 16 12" aria-hidden="true"><path d="M1 6h13M9 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>'
 
 PLANTILLA = """<!DOCTYPE html>

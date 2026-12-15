@@ -81,7 +81,7 @@ window.PORTAFOLIO = {
         recursos: [
           { tipo: "resumen", titulo: "Resumen ejecutivo", ver: "Publicacion_Clasificacion_Quejas_con_links.html" },
           { tipo: "notebook", titulo: "Notebook completo (HTML)", ver: "ProyectoFinal_Clasificacion_Quejas.html" },
-          { tipo: "otro", titulo: "README del proyecto", ver: "https://github.com/yuribiardo-UTEC/ARCO-UM-CAF.github.io/blob/main/proyecto-distilbert/README.md" }
+          { tipo: "otro", titulo: "README del proyecto", ver: "https://github.com/yuribiardo-UTEC/portafolio/blob/main/proyecto-distilbert/README.md" }
         ]
         // Pendiente (no se muestra): Final_Project_Written_Report.pdf y ProyectoFinal_PPT.pdf, citados en el README.
       },
@@ -175,7 +175,7 @@ window.PORTAFOLIO = {
           { tipo: "resumen", titulo: "Resumen ejecutivo", ver: "PISA2022_Resumen.html" },
           { tipo: "informe", titulo: "Trabajo académico", ver: "PISA2022_Proyecto_Final_Academico.html" },
           { tipo: "notebook", titulo: "Versión extendida con código", ver: "PISA2022_Final_Extended_Code.html" },
-          { tipo: "otro", titulo: "README del proyecto", ver: "https://github.com/yuribiardo-UTEC/ARCO-UM-CAF.github.io/blob/main/proyecto-pisa2022/README.md" }
+          { tipo: "otro", titulo: "README del proyecto", ver: "https://github.com/yuribiardo-UTEC/portafolio/blob/main/proyecto-pisa2022/README.md" }
         ]
         // Pendiente (no se muestra): pisa_muestra_global__1_.csv está vacío en el repositorio.
       },
@@ -222,9 +222,9 @@ window.PORTAFOLIO = {
         recursos: [
           { tipo: "resumen", titulo: "Resumen ejecutivo", ver: "Publicacion_exito_estudiantes_links.html" },
           { tipo: "informe", titulo: "Informe completo", ver: "EntregaExitoEstudiantes_final.html" },
-          { tipo: "notebook", titulo: "Notebook de Python (.ipynb)", ver: "https://github.com/yuribiardo-UTEC/ARCO-UM-CAF.github.io/blob/main/EntregaExitoEstudiantes.ipynb", descargar: "EntregaExitoEstudiantes.ipynb" },
-          { tipo: "dataset", titulo: "Dataset (.csv, 5.000 filas)", ver: "https://github.com/yuribiardo-UTEC/ARCO-UM-CAF.github.io/blob/main/education_career_success.csv", descargar: "education_career_success.csv" },
-          { tipo: "otro", titulo: "README del proyecto", ver: "https://github.com/yuribiardo-UTEC/ARCO-UM-CAF.github.io/blob/main/proyecto-exito-estudiantes/README.md" }
+          { tipo: "notebook", titulo: "Notebook de Python (.ipynb)", ver: "https://github.com/yuribiardo-UTEC/portafolio/blob/main/EntregaExitoEstudiantes.ipynb", descargar: "EntregaExitoEstudiantes.ipynb" },
+          { tipo: "dataset", titulo: "Dataset (.csv, 5.000 filas)", ver: "https://github.com/yuribiardo-UTEC/portafolio/blob/main/education_career_success.csv", descargar: "education_career_success.csv" },
+          { tipo: "otro", titulo: "README del proyecto", ver: "https://github.com/yuribiardo-UTEC/portafolio/blob/main/proyecto-exito-estudiantes/README.md" }
         ]
       }
     ]

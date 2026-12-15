@@ -1,7 +1,7 @@
 # Portafolio académico de Yuri Martín Biardo
 
 Sitio estático publicado con GitHub Pages:
-https://yuribiardo-utec.github.io/ARCO-UM-CAF.github.io/
+https://yuribiardo-utec.github.io/portafolio/
 
 No usa frameworks ni compilación. Es HTML, CSS y JavaScript. Para verlo en tu computadora:
 
