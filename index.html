@@ -1,448 +1,145 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-raiz="">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Yuri Martín Biardo — Portafolio UTEC</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  :root {
-    --bg:     #e8f4fd;
-    --surface:#ffffff;
-    --ink:    #111827;
-    --mid:    #4b5563;
-    --muted:  #9ca3af;
-    --accent: #1d4ed8;
-    --rule:   #e5e7eb;
-    --tint:   #eff6ff;
-    --radius: 12px;
-  }
-  html { scroll-behavior: smooth; }
-  body {
-    font-family: 'DM Sans', system-ui, sans-serif;
-    background-color: var(--bg);
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='none' stroke='%2393c5fd' stroke-width='0.6' opacity='0.45'%3E%3Crect x='10' y='10' width='20' height='10' rx='2'/%3E%3Crect x='40' y='10' width='12' height='10' rx='2'/%3E%3Crect x='60' y='10' width='28' height='10' rx='2'/%3E%3Crect x='10' y='30' width='14' height='10' rx='2'/%3E%3Crect x='32' y='30' width='22' height='10' rx='2'/%3E%3Crect x='62' y='30' width='16' height='10' rx='2'/%3E%3Crect x='86' y='30' width='10' height='10' rx='2'/%3E%3Crect x='10' y='50' width='30' height='10' rx='2'/%3E%3Crect x='48' y='50' width='18' height='10' rx='2'/%3E%3Crect x='74' y='50' width='24' height='10' rx='2'/%3E%3Crect x='10' y='70' width='16' height='10' rx='2'/%3E%3Crect x='34' y='70' width='26' height='10' rx='2'/%3E%3Crect x='68' y='70' width='14' height='10' rx='2'/%3E%3Crect x='10' y='90' width='22' height='10' rx='2'/%3E%3Crect x='40' y='90' width='10' height='10' rx='2'/%3E%3Crect x='58' y='90' width='30' height='10' rx='2'/%3E%3Cline x1='10' y1='25' x2='96' y2='25' stroke-dasharray='2 4'/%3E%3Cline x1='10' y1='65' x2='96' y2='65' stroke-dasharray='2 4'/%3E%3Cline x1='10' y1='105' x2='96' y2='105' stroke-dasharray='2 4'/%3E%3C/g%3E%3C/svg%3E");
-    background-repeat: repeat;
-    background-size: 120px 120px;
-    color: var(--ink);
-    font-size: 15px;
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  /* NAV */
-  nav {
-    background: #0f172a;
-    padding: 0 32px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    height: 56px;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-  }
-  .nav-brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    color: #f1f5f9;
-    font-size: 14px;
-    font-weight: 600;
-    text-decoration: none;
-  }
-  .nav-brand svg { opacity: .8; }
-  .nav-links { display: flex; gap: 24px; }
-  .nav-links a {
-    color: #94a3b8;
-    font-size: 13px;
-    font-weight: 500;
-    text-decoration: none;
-    transition: color .15s;
-  }
-  .nav-links a:hover { color: #f1f5f9; }
-
-  /* HERO */
-  .hero {
-    background: var(--surface);
-    border-bottom: 1px solid var(--rule);
-    text-align: center;
-    padding: 56px 24px 48px;
-  }
-  .hero-photo {
-    width: 108px;
-    height: 108px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 4px solid var(--rule);
-    margin-bottom: 20px;
-    display: block;
-    margin-left: auto;
-    margin-right: auto;
-  }
-  .hero-name {
-    font-size: 32px;
-    font-weight: 700;
-    color: #1d4ed8;
-    margin-bottom: 8px;
-  }
-  .hero-role {
-    font-size: 14px;
-    color: var(--mid);
-    margin-bottom: 4px;
-  }
-  .hero-institution {
-    font-size: 13px;
-    color: #2563eb;
-    margin-bottom: 2px;
-  }
-  .hero-institution-2 {
-    font-size: 13px;
-    color: #2563eb;
-    margin-bottom: 24px;
-  }
-  .hero-icons {
-    display: flex;
-    gap: 12px;
-    justify-content: center;
-    margin-bottom: 40px;
-  }
-  .hero-icon-link {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    background: #0f172a;
-    text-decoration: none;
-    transition: opacity .15s;
-  }
-  .hero-icon-link:hover { opacity: .8; }
-  .hero-icon-cvuy {
-    background: #0f172a;
-    color: white;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: .02em;
-    font-family: 'DM Mono', monospace;
-  }
-
-  /* BIO */
-  .bio {
-    max-width: 680px;
-    margin: 0 auto;
-    text-align: left;
-  }
-  .bio p {
-    font-size: 14px;
-    color: var(--mid);
-    line-height: 1.75;
-    margin-bottom: 16px;
-  }
-
-  /* CONTAINER */
-  .container {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 40px 24px 80px;
-  }
-
-  /* SECTION HEADER */
-  .section-header {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 20px;
-    padding-top: 8px;
-  }
-  .section-header h2 {
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: .14em;
-    text-transform: uppercase;
-    color: var(--muted);
-    white-space: nowrap;
-  }
-  .section-header::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-    background: var(--rule);
-  }
-
-  /* PROJECT CARDS */
-  .projects {
-    display: grid !important;
-    grid-template-columns: repeat(2, 1fr) !important;
-    grid-auto-rows: 1fr;
-    gap: 20px;
-  }
-
-  .project-card {
-    background: var(--surface);
-    border-radius: var(--radius);
-    border: 1px solid var(--rule);
-    overflow: hidden;
-    transition: box-shadow .2s, transform .2s;
-    display: flex;
-    flex-direction: column;
-  }
-  .project-card:hover {
-    box-shadow: 0 6px 28px rgba(0,0,0,.07);
-    transform: translateY(-2px);
-  }
-
-  .card-bar { height: 4px; }
-  .bar-blue   { background: linear-gradient(90deg,#1d4ed8,#60a5fa); }
-  .bar-teal   { background: linear-gradient(90deg,#0c4a6e,#0ea5e9); }
-  .bar-green  { background: linear-gradient(90deg,#064e3b,#10b981); }
-  .bar-orange { background: linear-gradient(90deg,#7c2d12,#f97316); }
-
-  .card-body {
-    padding: 12px 14px 10px;
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-    gap: 0;
-  }
-  .card-num {
-    font-family: 'DM Mono', monospace;
-    font-size: 10px;
-    color: var(--muted);
-    letter-spacing: .08em;
-    margin-bottom: 2px;
-  }
-  .card-title {
-    font-size: 13px;
-    font-weight: 700;
-    line-height: 1.3;
-    color: var(--ink);
-    margin-bottom: 4px;
-  }
-  .card-desc {
-    font-size: 12px;
-    color: var(--mid);
-    line-height: 1.5;
-    margin-bottom: 8px;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-  .card-tags { display: flex; flex-wrap: wrap; gap: 3px; margin-bottom: 8px; }
-  .tag {
-    font-size: 10.5px;
-    font-family: 'DM Mono', monospace;
-    border-radius: 5px;
-    padding: 2px 8px;
-    background: var(--bg);
-    color: var(--mid);
-    border: 1px solid var(--rule);
-  }
-  .card-body > div:first-child { flex: 1; display: flex; flex-direction: column; }
-  .card-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: auto; padding-top: 10px; }
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    font-size: 12px;
-    font-weight: 600;
-    text-decoration: none;
-    padding: 5px 10px;
-    border-radius: 6px;
-    transition: background .15s;
-    font-family: 'DM Sans', sans-serif;
-  }
-  .btn-primary { background: var(--ink); color: white; }
-  .btn-primary:hover { background: #374151; }
-  .btn-secondary { background: var(--bg); color: var(--mid); border: 1px solid var(--rule); }
-  .btn-secondary:hover { background: #e5e7eb; }
-
-  .card-metric {
-    background: var(--bg);
-    border-radius: 10px;
-    padding: 14px 16px;
-    min-width: 110px;
-    text-align: center;
-    border: 1px solid var(--rule);
-    align-self: center;
-  }
-  .metric-val {
-    font-family: 'DM Mono', monospace;
-    font-size: 18px;
-    font-weight: 500;
-    color: var(--ink);
-    line-height: 1;
-  }
-  .metric-label { font-size: 10px; color: var(--muted); margin-top: 4px; line-height: 1.3; }
-
-  /* FOOTER */
-  .footer {
-    text-align: center;
-    margin-top: 48px;
-    font-size: 11px;
-    color: var(--muted);
-    font-family: 'DM Mono', monospace;
-  }
-  .footer a { color: var(--accent); text-decoration: none; }
-
-  @media (max-width: 580px) {
-    nav { padding: 0 16px; }
-    .hero { padding: 40px 16px 36px; }
-    .card-metric { display: none; }
-  }
-  @media (max-width: 540px) {
-    .projects { grid-template-columns: 1fr !important; }
-  }
-</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yuri Martín Biardo · Portafolio académico</title>
+<meta name="description" content="Portafolio académico de Yuri Martín Biardo, Tecnólogo Industrial Mecánico y docente: ciencia de datos, educación tecnológica profesional e innovación pública.">
+<meta name="author" content="Yuri Martín Biardo">
+<link rel="canonical" href="https://yuribiardo-utec.github.io/ARCO-UM-CAF.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_UY">
+<meta property="og:title" content="Yuri Martín Biardo · Portafolio académico">
+<meta property="og:description" content="Ciencia de datos, educación tecnológica y gestión pública para abordar problemas concretos.">
+<meta property="og:url" content="https://yuribiardo-utec.github.io/ARCO-UM-CAF.github.io/">
+<meta property="og:image" content="https://yuribiardo-utec.github.io/ARCO-UM-CAF.github.io/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/estilos.css">
 </head>
 <body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
 
-<!-- NAV -->
-<nav>
-  <a class="nav-brand" href="#">
-<img src="data:image/png;base64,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" style="width:28px;height:28px;"/>
-    Yuri Martín Biardo
-  </a>
-  <div class="nav-links">
-    <a href="#proyectos">Proyectos</a>
-    <a href="https://github.com/yuribiardo-UTEC" target="_blank">GitHub</a>
+<header class="encabezado">
+  <div class="contenedor">
+    <a class="monograma" href="index.html" aria-label="Yuri Martín Biardo, inicio">YMB</a>
+    <nav class="nav" aria-label="Principal">
+      <a href="index.html" aria-current="page">Inicio</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
   </div>
-</nav>
+</header>
 
-<!-- HERO -->
-<div class="hero">
-  <img class="hero-photo" src="data:image/jpeg;base64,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" alt="Yuri Martín Biardo"/>
-  <div class="hero-name">Yuri Martín Biardo</div>
-  <div class="hero-role">Especialista en Ciencia de Datos e Inteligencia Artificial · Tecnólogo Industrial · Docente</div>
-  <div class="hero-institution">Universidad Tecnológica del Uruguay</div>
-  <div class="hero-institution-2">en colaboración con el Massachusetts Institute of Technology (MIT)</div>
+<main id="contenido">
 
-  <div class="hero-icons">
-    <a class="hero-icon-link" href="https://www.linkedin.com/in/yuri-mart%C3%ADn-biardo-6339a230" target="_blank" title="LinkedIn">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
-    </a>
-    <a class="hero-icon-link hero-icon-cvuy" href="https://cvuy.uy/anii/descargarPDF/" target="_blank" title="CVUy">
-      CV<span style="color:#60a5fa">UY</span>
-    </a>
-  </div>
-
-  <!-- BIO -->
-  <div class="bio">
-    <p>Soy Yuri Martín Biardo, egresado de la Especialización en Ciencia de Datos e Inteligencia Artificial dictada por la Universidad Tecnológica del Uruguay (UTEC), en colaboración con el Massachusetts Institute of Technology (MIT). Soy Tecnólogo Industrial egresado de la Universidad de la República (Udelar/FING), con más de una década de experiencia combinando ingeniería, gestión pública y educación.</p>
-    <p>Me desempeño como Tecnólogo Asesor en la Intendencia de Montevideo, donde gestiono el mantenimiento de flotas vehiculares pesadas, la compra técnica de repuestos, maquinaria y servicios de ingeniería, y la digitalización de procesos operativos. En el ámbito académico, ejerzo la docencia en el Consejo de Educación Técnico Profesional (CETP/ANEP), enseñando Matemática y materias afines en Bachillerato Tecnológico.</p>
-    <p>Disfruto transformar datos en información e información en análisis con valor real. La especialización en ciencia de datos me permitió integrar herramientas de aprendizaje automático e inteligencia artificial a mi perfil técnico-profesional, con foco en la resolución de problemas concretos. Este sitio presenta los proyectos más relevantes desarrollados en ese marco:</p>
-  </div>
-</div>
-
-<!-- PROJECTS -->
-<div class="container">
-
-  <!-- MINI INTRO -->
-  <div style="background:#ffffff;border:1px solid #bfdbfe;border-radius:12px;padding:22px 28px;margin-bottom:28px;border-left:4px solid #3b82f6;">
-    <p style="font-size:13px;color:#1e40af;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px;">Portafolio de proyectos</p>
-    <p style="font-size:14px;color:#374151;line-height:1.7;margin:0;">Los siguientes proyectos fueron desarrollados durante la Especialización en Ciencia de Datos e IA (UTEC · MIT). Cada uno abarca el ciclo completo: definición del problema, exploración de datos, modelado y comunicación de resultados. Hacé clic en <strong>Ver resumen</strong> para acceder a la ficha técnica de cada proyecto, o en <strong>Proyecto completo</strong> para ver el análisis detallado.</p>
-  </div>
-
-  <div class="section-header" id="proyectos">
-    <h2>Proyectos</h2>
-  </div>
-
-  <div class="projects">
-
-    <!-- 01 -->
-    <div class="project-card">
-      <div class="card-bar bar-blue"></div>
-      <div class="card-body">
-        <div>
-          <div class="card-num">01 / Estadística Inferencial</div>
-          <div class="card-title">Análisis de Factores de Éxito Profesional en Estudiantes Universitarios</div>
-          <div class="card-desc">Análisis exploratorio e inferencial sobre un dataset sintético de 5.000 estudiantes. Estudio de variables académicas, sociales e institucionales vinculadas al salario inicial, empleabilidad y satisfacción profesional.</div>
-          <div class="card-tags">
-            <span class="tag">Python</span><span class="tag">pandas</span><span class="tag">scipy.stats</span><span class="tag">EDA</span><span class="tag">Chi-cuadrado</span><span class="tag">Pearson</span>
-          </div>
-          <div class="card-actions">
-            <a class="btn btn-primary" href="Publicacion_exito_estudiantes_links.html" target="_blank">Ver resumen</a>
-            <a class="btn btn-secondary" href="EntregaExitoEstudiantes_final.html" target="_blank">Proyecto completo</a>
-            <a class="btn btn-secondary" href="education_career_success.csv" target="_blank">Dataset</a>
-          </div>
+  <section class="hero" aria-labelledby="nombre">
+    <div class="contenedor">
+      <div>
+        <p class="antetitulo">Portafolio académico</p>
+        <h1 id="nombre">Yuri Martín Biardo</h1>
+        <p class="rol">Tecnólogo Industrial Mecánico y docente.</p>
+        <p class="bajada">Integro ciencia de datos, educación tecnológica y gestión pública para abordar problemas concretos.</p>
+        <div class="acciones">
+          <a class="boton boton--lleno" data-enlace="cv" href="https://cvuy.uy/anii/descargarPDF/" target="_blank" rel="noopener">Ver CV <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9L9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+          <a class="boton boton--borde" data-enlace="linkedin" href="https://www.linkedin.com/in/yuri-mart%C3%ADn-biardo-6339a230" target="_blank" rel="noopener">LinkedIn <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9L9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+          <a class="boton boton--texto" data-enlace="github" href="https://github.com/yuribiardo-UTEC" target="_blank" rel="noopener">GitHub <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9L9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
         </div>
-        <div class="metric-label">Pearson<br>5 000 casos</div>
       </div>
-    </div>
 
-    <!-- 02 -->
-    <div class="project-card">
-      <div class="card-bar bar-teal"></div>
-      <div class="card-body">
-        <div>
-          <div class="card-num">02 / Machine Learning</div>
-          <div class="card-title">Predicción del Alto Rendimiento Académico en PISA 2022</div>
-          <div class="card-desc">Modelos de clasificación aplicados a los microdatos PISA 2022 para identificar predictores del alto rendimiento académico. Comparación de Random Forest, XGBoost y regresión logística con análisis de importancia de variables.</div>
-          <div class="card-tags">
-            <span class="tag">Python</span><span class="tag">scikit-learn</span><span class="tag">XGBoost</span><span class="tag">Random Forest</span><span class="tag">PISA</span>
+      <figure class="retrato">
+        <div class="retrato__bloque" aria-hidden="true"></div>
+        <img src="assets/img/yuri-martin-biardo.jpg" alt="Retrato de Yuri Martín Biardo" width="400" height="400">
+        <svg class="retrato__trazos" viewBox="0 0 520 500" aria-hidden="true" fill="none" stroke="currentColor">
+          <path d="M22 70h40M42 50v40" stroke-width="1.6"/>
+          <path d="M470 454h40M490 434v40" stroke-width="1.6"/>
+          <circle cx="462" cy="34" r="11" stroke-width="1.6"/><path d="M462 12v44M440 34h44" stroke-width="1.4"/>
+          <path d="M300 60 C340 30 400 22 446 30" stroke-width="1.2" stroke-dasharray="4 4"/>
+          <path d="M70 190 C30 250 34 340 92 410" stroke-width="1.2" stroke-dasharray="4 4"/>
+        </svg>
+      </figure>
+    </div>
+  </section>
+
+  <section class="seccion" id="proyectos" aria-labelledby="titulo-proyectos">
+    <div class="contenedor">
+      <h2 class="titulo-seccion" id="titulo-proyectos">Proyectos y trabajos</h2>
+
+      <div class="areas">
+        <a class="area area--azul" href="trabajos/ciencia-datos.html">
+          <div class="area__texto">
+            <p class="antetitulo">Especialización</p>
+            <h3>Ciencia de Datos e Inteligencia Artificial</h3>
+            <span class="area__ir">Ver proyectos <svg viewBox="0 0 16 12" aria-hidden="true"><path d="M1 6h13M9 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
           </div>
-          <div class="card-actions">
-            <a class="btn btn-primary" href="PISA2022_Resumen.html" target="_blank">Ver resumen</a>
-            <a class="btn btn-secondary" href="PISA2022_Final_Extended_Code.html" target="_blank">Proyecto completo</a>
+          <img class="area__ilustracion" src="assets/svg/superficie.svg" alt="" width="320" height="240">
+        </a>
+
+        <a class="area area--arena" href="trabajos/educacion-tecnologica.html">
+          <div class="area__texto">
+            <p class="antetitulo">Especialización</p>
+            <h3>Educación Tecnológica Profesional Superior</h3>
+            <span class="area__ir">Ver trabajos <svg viewBox="0 0 16 12" aria-hidden="true"><path d="M1 6h13M9 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
           </div>
-        </div>
-        <div class="metric-label">Microdatos<br>2022</div>
+          <img class="area__ilustracion" src="assets/svg/libro-geometria.svg" alt="" width="320" height="236">
+        </a>
+
+        <a class="area area--violeta" href="trabajos/uni-mas.html">
+          <div class="area__texto">
+            <p class="antetitulo">Tecnología educativa</p>
+            <h3 class="grande">UNI+</h3>
+            <p>Seguimiento académico en Moodle</p>
+            <span class="area__ir">Ver entradas <svg viewBox="0 0 16 12" aria-hidden="true"><path d="M1 6h13M9 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
+          </div>
+          <img class="area__ilustracion" src="assets/svg/red-nodos.svg" alt="" width="320" height="240">
+        </a>
+
+        <a class="area area--verde" href="trabajos/arco.html">
+          <div class="area__texto">
+            <p class="antetitulo">Innovación pública</p>
+            <h3 class="grande">ARCO</h3>
+            <p>Reciclaje colaborativo en origen</p>
+            <span class="area__ir">Explorar proyecto <svg viewBox="0 0 16 12" aria-hidden="true"><path d="M1 6h13M9 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
+          </div>
+          <img class="area__ilustracion" src="assets/svg/edificios-circular.svg" alt="" width="320" height="240">
+        </a>
       </div>
-    </div>
 
-    <!-- 03 -->
-    <div class="project-card">
-      <div class="card-bar bar-green"></div>
-      <div class="card-body">
-        <div>
-          <div class="card-num">03 / Regresión · Series Temporales</div>
-          <div class="card-title">Emisiones CO₂ en Sistemas Agro-alimentarios — 23 países IDB</div>
-          <div class="card-desc">Modelo predictivo con ElasticNet sobre datos FAO/Kaggle (1990–2020) para 23 países del BID. Feature engineering con lags temporales por país y proyección iterativa al 2030 bajo escenario de tendencia base.</div>
-          <div class="card-tags">
-            <span class="tag">Python</span><span class="tag">ElasticNet</span><span class="tag">scikit-learn</span><span class="tag">FAO</span><span class="tag">Plotly</span><span class="tag">MIT MISTI</span>
-          </div>
-          <div class="card-actions">
-            <a class="btn btn-primary" href="PublicacionCO2_Proyecto_Resumen_links.html" target="_blank">Ver resumen</a>
-            <a class="btn btn-secondary" href="MI_CO2_vf.html" target="_blank">Proyecto completo</a>
-            <a class="btn btn-secondary" href="dashboard_CO2_IDB.html" target="_blank">Dashboard</a>
-          </div>
-        </div>
-        <div class="metric-label">R² test<br>ElasticNet</div>
+      <a class="franja" href="trabajos/investigacion.html">
+        <span class="franja__puntos" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="franja__etiqueta">Investigación en curso</span>
+        <span class="franja__titulo">Del Tecnólogo Industrial Mecánico al grado universitario</span>
+        <svg viewBox="0 0 16 12" aria-hidden="true"><path d="M1 6h13M9 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <section class="seccion" id="contacto" aria-labelledby="titulo-contacto">
+    <div class="contenedor contacto">
+      <div>
+        <h2 class="titulo-seccion" id="titulo-contacto">Contacto</h2>
+        <p>Para conversar sobre alguno de estos trabajos, una colaboración o una consulta académica, escribime por correo o por LinkedIn.</p>
       </div>
+      <ul class="contacto__lista">
+        <li><a data-enlace="correo" href="mailto:yuri.biardo@estudiantes.utec.edu.uy"><span data-texto>yuri.biardo@estudiantes.utec.edu.uy</span><span>Correo</span></a></li>
+        <li><a data-enlace="linkedin" href="https://www.linkedin.com/in/yuri-mart%C3%ADn-biardo-6339a230" target="_blank" rel="noopener">LinkedIn <span>Perfil profesional</span></a></li>
+        <li><a data-enlace="github" href="https://github.com/yuribiardo-UTEC" target="_blank" rel="noopener">GitHub <span>Código y proyectos</span></a></li>
+        <li><a data-enlace="cv" href="https://cvuy.uy/anii/descargarPDF/" target="_blank" rel="noopener">CVUy <span>Currículum</span></a></li>
+      </ul>
     </div>
+  </section>
 
-    <!-- 04 -->
-    <div class="project-card">
-      <div class="card-bar bar-orange"></div>
-      <div class="card-body">
-        <div>
-          <div class="card-num">04 / Deep Learning · NLP</div>
-          <div class="card-title">Clasificación de Quejas Financieras con DistilBERT</div>
-          <div class="card-desc">Fine-tuning de DistilBERT sobre 162.000 quejas del CFPB para clasificación en 5 categorías de producto financiero. Manejo del desbalance con pesos de clase, tokenización HuggingFace y evaluación detallada por categoría.</div>
-          <div class="card-tags">
-            <span class="tag">PyTorch</span><span class="tag">DistilBERT</span><span class="tag">HuggingFace</span><span class="tag">NLP</span><span class="tag">Fine-tuning</span>
-          </div>
-          <div class="card-actions">
-            <a class="btn btn-primary" href="Publicacion_Clasificacion_Quejas_con_links.html" target="_blank">Ver resumen</a>
-            <a class="btn btn-secondary" href="ProyectoFinal_Clasificacion_Quejas.html" target="_blank">Proyecto completo</a>
-          </div>
-        </div>
-        <div class="metric-label">Accuracy<br>162 k casos</div>
-      </div>
-    </div>
+</main>
 
+<footer class="pie">
+  <div class="contenedor">
+    <span>Montevideo, Uruguay.</span>
+    <span>Yuri Martín Biardo, <span data-anio>2026</span></span>
   </div>
+</footer>
 
-  <div class="footer">
-    <a href="mailto:yuri.biardo@estudiantes.utec.edu.uy">yuri.biardo@estudiantes.utec.edu.uy</a>
-    · <a href="https://github.com/yuribiardo-UTEC" target="_blank">github.com/yuribiardo-UTEC</a>
-  </div>
-
-</div>
-
+<script src="assets/js/datos.js"></script>
+<script src="assets/js/app.js"></script>
 </body>
 </html>

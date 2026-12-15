@@ -1,0 +1,125 @@
+"""Genera las cuatro ilustraciones SVG. Uso: python3 herramientas/generar_ilustraciones.py assets/svg"""
+import math, sys
+OUT = sys.argv[1]
+
+def f(x): return f"{x:.1f}".rstrip('0').rstrip('.')
+def pts(p): return " ".join(f"{f(a)},{f(b)}" for a, b in p)
+def svg(body, w=320, h=240, title=""):
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" role="img" aria-label="{title}">'
+            f'<title>{title}</title>{body}</svg>\n')
+
+# ---------- 1. Superficie matemática ----------
+def surface():
+    C = "#2445E0"; cx, cy, s, hz = 166, 122, 88, 40
+    def z(u, v): return 1.25*(u**3 - 3*u*v*v)*0.55 + 0.25*math.sin(2.5*v)
+    def P(u, v):
+        return (cx + (u - v) * math.cos(math.pi/6) * s, cy + (u + v) * math.sin(math.pi/6) * s * 0.62 - z(u, v) * hz)
+    b = []
+    # sombra / elipses de nivel bajo la superficie
+    for r, o in [(96, .35), (70, .5), (44, .65), (20, .8)]:
+        b.append(f'<ellipse cx="{cx}" cy="{cy+92}" rx="{r}" ry="{r*0.28:.1f}" fill="none" stroke="{C}" stroke-width=".8" stroke-dasharray="3 3" opacity="{o}"/>')
+    # ejes
+    b.append(f'<path d="M{cx} {cy+104}V14" stroke="{C}" stroke-width="1.1" fill="none"/><path d="M{cx-4} 21l4-8 4 8" fill="none" stroke="{C}" stroke-width="1.1"/>')
+    b.append(f'<path d="M30 {cy+58}L300 {cy+38}" stroke="{C}" stroke-width="1.1" fill="none"/><path d="M293 {cy+34}l8 3.5-7 5" fill="none" stroke="{C}" stroke-width="1.1"/>')
+    n = 22
+    grid = [[P(-1 + 2*i/n, -1 + 2*j/n) for j in range(n+1)] for i in range(n+1)]
+    # relleno muy suave
+    edge = [grid[i][0] for i in range(n+1)] + [grid[n][j] for j in range(n+1)] + [grid[i][n] for i in range(n, -1, -1)] + [grid[0][j] for j in range(n, -1, -1)]
+    b.append(f'<polygon points="{pts(edge)}" fill="{C}" opacity=".07"/>')
+    for i in range(n+1):
+        b.append(f'<polyline points="{pts(grid[i])}" fill="none" stroke="{C}" stroke-width=".7" opacity=".85"/>')
+        b.append(f'<polyline points="{pts([grid[j][i] for j in range(n+1)])}" fill="none" stroke="{C}" stroke-width=".7" opacity=".85"/>')
+    return svg("".join(b), title="Superficie matemática tridimensional")
+
+# ---------- 2. Libro abierto + geometría técnica ----------
+def book():
+    C = "#A2552A"; b = []
+    # planos superpuestos (paralelogramos) con trama
+    def plane(y, op):
+        p = [(96, y), (232, y - 18), (292, y + 10), (156, y + 28)]
+        out = f'<polygon points="{pts(p)}" fill="{C}" fill-opacity=".08" stroke="{C}" stroke-width="1"/>'
+        for k in range(1, 12):
+            t = k / 12
+            a = (p[0][0] + (p[1][0]-p[0][0])*t, p[0][1] + (p[1][1]-p[0][1])*t)
+            c = (p[3][0] + (p[2][0]-p[3][0])*t, p[3][1] + (p[2][1]-p[3][1])*t)
+            out += f'<line x1="{f(a[0])}" y1="{f(a[1])}" x2="{f(c[0])}" y2="{f(c[1])}" stroke="{C}" stroke-width=".5" opacity="{op}"/>'
+        return out
+    b.append(plane(44, .5)); b.append(plane(78, .5))
+    # eje vertical y proyecciones
+    b.append(f'<path d="M194 6V150" stroke="{C}" stroke-width=".9" stroke-dasharray="5 4" fill="none"/>')
+    for x1, y1, x2, y2 in [(96, 78, 120, 150), (292, 88, 262, 160), (232, 60, 232, 128), (156, 106, 160, 168)]:
+        b.append(f'<path d="M{x1} {y1}L{x2} {y2}" stroke="{C}" stroke-width=".7" stroke-dasharray="3 3" fill="none"/>')
+    # libro: dos páginas curvas
+    L = "M194 168 C170 150 120 146 78 156 L52 206 C100 196 160 198 194 214 Z"
+    R = "M194 168 C218 150 268 146 304 158 L300 210 C262 198 222 200 194 214 Z"
+    b.append(f'<path d="M44 210 C100 202 164 206 194 222 C224 206 288 202 308 214 L306 220 C280 212 226 212 194 228 C162 212 104 210 46 216Z" fill="{C}" fill-opacity=".18" stroke="{C}" stroke-width="1"/>')
+    b.append(f'<path d="{L}" fill="#FFF8F1" stroke="{C}" stroke-width="1.1"/><path d="{R}" fill="#FFF8F1" stroke="{C}" stroke-width="1.1"/>')
+    # líneas de texto
+    for k in range(6):
+        dy = 6 * k
+        b.append(f'<path d="M{184-k} {176+dy} C164 {166+dy} 124 {162+dy} {86-2.5*k} {169+dy*1.05}" stroke="{C}" stroke-width=".6" fill="none" opacity=".55"/>')
+        b.append(f'<path d="M{204+k} {176+dy} C224 {166+dy} 264 {162+dy} {294-k*.4} {170+dy*1.02}" stroke="{C}" stroke-width=".6" fill="none" opacity=".55"/>')
+    b.append(f'<path d="M194 168V214" stroke="{C}" stroke-width="1"/>')
+    return svg("".join(b), h=236, title="Libro abierto con planos de geometría técnica")
+
+# ---------- 3. Red de nodos ----------
+def network():
+    C = "#6A4BC9"; cx, cy = 160, 120
+    N = {"t": (cx, 22), "a1": (cx-28, 62), "a2": (cx+28, 62), "l": (cx-86, 120), "m1": (cx-40, 120), "c": (cx, 120),
+         "m2": (cx+40, 120), "r": (cx+86, 120), "b1": (cx-28, 178), "b2": (cx+28, 178), "bt": (cx, 218), "u": (cx, 72), "d": (cx, 168)}
+    E = [("t","u"),("u","a1"),("u","a2"),("a1","m1"),("a2","m2"),("a1","c"),("a2","c"),("u","c"),("l","m1"),("m1","c"),("c","m2"),("m2","r"),
+         ("m1","b1"),("m2","b2"),("b1","c"),("b2","c"),("c","d"),("d","b1"),("d","b2"),("d","bt"),("a1","a2"),("b1","b2")]
+    R = {"t": 12, "bt": 12, "l": 12, "r": 12, "c": 16, "a1": 8, "a2": 8, "b1": 8, "b2": 8, "m1": 7, "m2": 7, "u": 6, "d": 6}
+    b = ['<defs><radialGradient id="g" cx=".35" cy=".32" r=".75"><stop offset="0" stop-color="#E4DCFF"/><stop offset=".55" stop-color="#9C84EE"/><stop offset="1" stop-color="#5B3DB8"/></radialGradient></defs>']
+    b.append(f'<circle cx="{cx}" cy="{cy}" r="104" fill="none" stroke="{C}" stroke-width=".8" stroke-dasharray="3 4" opacity=".6"/>')
+    b.append(f'<path d="M{cx} 2V238M18 {cy}H302" stroke="{C}" stroke-width=".7" stroke-dasharray="2 4" opacity=".55"/>')
+    for a, c in E:
+        b.append(f'<line x1="{N[a][0]}" y1="{N[a][1]}" x2="{N[c][0]}" y2="{N[c][1]}" stroke="{C}" stroke-width="1.1"/>')
+    for k, (x, y) in N.items():
+        b.append(f'<circle cx="{x}" cy="{y}" r="{R[k]}" fill="url(#g)" stroke="{C}" stroke-width=".8"/>')
+    return svg("".join(b), title="Red de nodos conectados")
+
+# ---------- 4. Edificios isométricos + economía circular ----------
+def city():
+    C = "#2D7F52"; cx, cy, u = 160, 150, 9
+    def iso(x, y, z): return (cx + (x - y) * u * 0.866, cy + (x + y) * u * 0.5 - z * u)
+    b = []
+    # flechas circulares
+    b.append(f'<path d="M64 84 A104 96 0 0 1 238 46" fill="none" stroke="{C}" stroke-width="7" stroke-linecap="round" opacity=".85"/><path d="M228 32 L252 50 L224 60 Z" fill="{C}"/>')
+    b.append(f'<path d="M258 168 A104 96 0 0 1 86 206" fill="none" stroke="{C}" stroke-width="7" stroke-linecap="round" opacity=".85"/><path d="M96 220 L70 200 L98 192 Z" fill="{C}"/>')
+    b.append(f'<path d="M44 150 A118 106 0 0 1 60 92" fill="none" stroke="{C}" stroke-width="1" stroke-dasharray="3 3"/><path d="M276 92 A118 106 0 0 1 270 160" fill="none" stroke="{C}" stroke-width="1" stroke-dasharray="3 3"/>')
+    # base
+    base = [iso(-7, -7, 0), iso(7, -7, 0), iso(7, 7, 0), iso(-7, 7, 0)]
+    b.append(f'<polygon points="{pts(base)}" fill="#CFEBD9" stroke="{C}" stroke-width="1"/>')
+    for k in range(-6, 7, 3):
+        b.append(f'<line x1="{f(iso(k,-7,0)[0])}" y1="{f(iso(k,-7,0)[1])}" x2="{f(iso(k,7,0)[0])}" y2="{f(iso(k,7,0)[1])}" stroke="{C}" stroke-width=".4" opacity=".5"/>')
+    blocks = [(-5, -5, 3, 3, 6), (0, -6, 3, 3, 10), (3, -2, 3, 3, 7), (-5, 0, 3, 3, 4), (-1, -1, 3, 3, 3), (1, 3, 3, 3, 5)]
+    blocks.sort(key=lambda t: t[0] + t[1])
+    trees = [(-6, 4.5), (4.5, -5.5), (5.5, 5.5), (-2, 5.5), (6, 1)]
+    def tree(x, y):
+        bx, by = iso(x, y, 0)
+        return (f'<line x1="{f(bx)}" y1="{f(by)}" x2="{f(bx)}" y2="{f(by-10)}" stroke="{C}" stroke-width="1.2"/>'
+                f'<circle cx="{f(bx)}" cy="{f(by-15)}" r="7" fill="#8FCBA6" stroke="{C}" stroke-width=".9"/>')
+    items = [(x + y, "b", (x, y, w, d, h)) for x, y, w, d, h in blocks] + [(x + y + 0.5, "t", (x, y)) for x, y in trees]
+    for _, kind, d in sorted(items, key=lambda t: t[0]):
+        if kind == "t":
+            b.append(tree(*d)); continue
+        x, y, w, dd, h = d
+        top = [iso(x, y, h), iso(x+w, y, h), iso(x+w, y+dd, h), iso(x, y+dd, h)]
+        left = [iso(x, y+dd, 0), iso(x+w, y+dd, 0), iso(x+w, y+dd, h), iso(x, y+dd, h)]
+        right = [iso(x+w, y, 0), iso(x+w, y+dd, 0), iso(x+w, y+dd, h), iso(x+w, y, h)]
+        b.append(f'<polygon points="{pts(left)}" fill="#E8F6EE" stroke="{C}" stroke-width="1"/>')
+        b.append(f'<polygon points="{pts(right)}" fill="#BFE3CC" stroke="{C}" stroke-width="1"/>')
+        b.append(f'<polygon points="{pts(top)}" fill="#F6FCF8" stroke="{C}" stroke-width="1"/>')
+        for zz in range(1, h):
+            for k in range(w):
+                q = [iso(x+k+.25, y+dd, zz+.25), iso(x+k+.75, y+dd, zz+.25), iso(x+k+.75, y+dd, zz+.75), iso(x+k+.25, y+dd, zz+.75)]
+                b.append(f'<polygon points="{pts(q)}" fill="none" stroke="{C}" stroke-width=".6"/>')
+            for k in range(dd):
+                q = [iso(x+w, y+k+.25, zz+.25), iso(x+w, y+k+.75, zz+.25), iso(x+w, y+k+.75, zz+.75), iso(x+w, y+k+.25, zz+.75)]
+                b.append(f'<polygon points="{pts(q)}" fill="{C}" fill-opacity=".25" stroke="{C}" stroke-width=".6"/>')
+    return svg("".join(b), title="Edificios isométricos y economía circular")
+
+for name, fn in [("superficie", surface), ("libro-geometria", book), ("red-nodos", network), ("edificios-circular", city)]:
+    open(f"{OUT}/{name}.svg", "w").write(fn())
+print("ok")
