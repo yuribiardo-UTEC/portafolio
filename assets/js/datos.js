@@ -234,9 +234,15 @@ window.PORTAFOLIO = {
      EDUCACIÓN TECNOLÓGICA PROFESIONAL
      ============================================================ */
   "educacion-tecnologica": {
+    /* Cada asignatura tiene su página en trabajos/educacion-tecnologica/<slug>.html.
+       Para agregar una: copiar un grupo, darle slug, ilustracion y corto, y correr
+       python3 herramientas/generar_paginas.py */
     grupos: [
       {
         titulo: "Metodología de la investigación",
+        slug: "metodologia-investigacion",
+        ilustracion: "estp-metodologia",
+        corto: "Preproyecto de investigación sobre la continuidad del Tecnólogo Industrial Mecánico hacia carreras de grado.",
         trabajos: [
           {
             titulo: "Posibilidades de continuidad hacia carreras de grado desde el Tecnólogo Industrial Mecánico: configuración formal y legibilidad para sus egresados (2017–2026)",
@@ -252,6 +258,9 @@ window.PORTAFOLIO = {
       },
       {
         titulo: "Historia, legislación y políticas en la ETP",
+        slug: "historia-legislacion-politicas",
+        ilustracion: "estp-historia",
+        corto: "Ensayos sobre la historia y las políticas de la educación tecnológica profesional y la Ley 19.889.",
         trabajos: [
           {
             titulo: "Ensayos sobre historia, legislación y políticas en la educación tecnológica profesional",
@@ -266,6 +275,9 @@ window.PORTAFOLIO = {
       },
       {
         titulo: "Investigación, enseñanza y extensión en la ETP",
+        slug: "investigacion-ensenanza-extension",
+        ilustracion: "estp-iee",
+        corto: "Propuesta articulada sobre logística inversa y materiales reciclables en Fray Bentos.",
         trabajos: [
           {
             titulo: "Logística inversa y materiales reciclables en pequeños comercios de Fray Bentos: propuesta articulada para la Educación Técnico Profesional",
@@ -281,6 +293,9 @@ window.PORTAFOLIO = {
       },
       {
         titulo: "Pedagogía en la ETP",
+        slug: "pedagogia",
+        ilustracion: "estp-pedagogia",
+        corto: "Secuencia para analizar críticamente la viralización en redes sociales con datos y funciones.",
         trabajos: [
           {
             titulo: "¿Puede una publicación crecer indefinidamente? Matemática, datos y tecnología para analizar críticamente la viralización en redes sociales",
@@ -295,6 +310,9 @@ window.PORTAFOLIO = {
       },
       {
         titulo: "Didácticas y especificidades en la ETP",
+        slug: "didacticas-especificidades",
+        ilustracion: "estp-didacticas",
+        corto: "Taller que integra estadística descriptiva y programación con la conversión de binario a hexadecimal.",
         trabajos: [
           {
             titulo: "Errores, métodos y programas: estadística descriptiva para comparar dos procedimientos de conversión de binario a hexadecimal",
@@ -313,6 +331,9 @@ window.PORTAFOLIO = {
       },
       {
         titulo: "Procesos de evaluación en la ETP",
+        slug: "procesos-evaluacion",
+        ilustracion: "estp-evaluacion",
+        corto: "Video académico sobre qué significa saber Matemática cuando el estudiantado usa inteligencia artificial.",
         trabajos: [
           {
             titulo: "¿Qué significa saber Matemática en tiempos de inteligencia artificial?",

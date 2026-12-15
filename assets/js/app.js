@@ -195,6 +195,33 @@
     }).join("");
   };
 
+  /* ---------- Educación: galería de asignaturas y página de cada asignatura ---------- */
+  render["galeria-estp"] = function (el) {
+    var gs = (D["educacion-tecnologica"] || {}).grupos || [];
+    el.innerHTML = gs.map(function (g, i) {
+      var n = g.trabajos.length;
+      return '<a class="area area--proyecto area--estp' + (i % 3 + 1) + '" href="educacion-tecnologica/' + esc(g.slug) + '.html">' +
+        '<div class="area__texto"><h3>' + esc(g.titulo) + "</h3>" +
+        '<p class="proyecto__corto">' + esc(g.corto) + "</p>" +
+        '<ul class="proyecto__claves"><li>' + n + (n === 1 ? " trabajo" : " trabajos") + "</li></ul>" +
+        '<span class="area__ir">Ver trabajos ' + FLECHA_D + "</span></div>" +
+        '<img class="area__ilustracion" src="' + RAIZ + "assets/svg/" + esc(g.ilustracion) + '.svg" alt="" width="320" height="240" loading="lazy"></a>';
+    }).join("");
+  };
+
+  render.asignatura = function (el) {
+    var gs = (D["educacion-tecnologica"] || {}).grupos || [];
+    var slug = el.getAttribute("data-slug"), i = -1;
+    gs.forEach(function (g, k) { if (g.slug === slug) i = k; });
+    if (i < 0) return;
+    var g = gs[i], ant = gs[i - 1], sig = gs[i + 1];
+    el.innerHTML = '<div class="lista-trabajos">' + g.trabajos.map(trabajo).join("") + "</div>" +
+      '<nav class="ficha__nav" aria-label="Otras asignaturas">' +
+      (ant ? '<a class="ficha__nav-ant" href="' + esc(ant.slug) + '.html"><span>Asignatura anterior</span>' + esc(ant.titulo) + "</a>" : "<span></span>") +
+      '<a class="ficha__nav-galeria" href="../educacion-tecnologica.html">Todas las asignaturas</a>' +
+      (sig ? '<a class="ficha__nav-sig" href="' + esc(sig.slug) + '.html"><span>Asignatura siguiente</span>' + esc(sig.titulo) + "</a>" : "<span></span>") + "</nav>";
+  };
+
   document.querySelectorAll("[data-render]").forEach(function (el) {
     var f = render[el.getAttribute("data-render")];
     if (f) f(el);

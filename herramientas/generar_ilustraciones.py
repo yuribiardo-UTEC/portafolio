@@ -233,3 +233,81 @@ def cd_scatter():
 for name, fn in [("cd-nlp", cd_nlp), ("cd-co2", cd_co2), ("cd-roc", cd_roc), ("cd-dispersion", cd_scatter)]:
     open(f"{OUT}/{name}.svg", "w").write(fn())
 print("ok ciencia")
+
+# =================== ESTP: una ilustración por asignatura (tono arena) ===================
+S = "#A2552A"; F = "#F3D9C3"
+
+def e_metodologia():
+    b = []
+    for i, y in enumerate([60, 84, 108, 132, 156]):
+        b.append(f'<line x1="70" y1="{y}" x2="{200 - (i % 2) * 40}" y2="{y}" stroke="{S}" stroke-width="2" stroke-linecap="round" opacity=".55"/>')
+    b.append(f'<rect x="50" y="30" width="170" height="180" rx="8" fill="none" stroke="{S}" stroke-width="1.4"/>')
+    b.append(f'<circle cx="200" cy="140" r="44" fill="{F}" fill-opacity=".6" stroke="{S}" stroke-width="2.2"/>')
+    b.append(f'<line x1="232" y1="172" x2="272" y2="212" stroke="{S}" stroke-width="7" stroke-linecap="round"/>')
+    b.append(f'<path d="M180 140h40M200 120v40" stroke="{S}" stroke-width="1.2" stroke-dasharray="3 3"/>')
+    return svg("".join(b), title="Documento y lupa")
+
+def e_historia():
+    b = [f'<line x1="30" y1="150" x2="290" y2="150" stroke="{S}" stroke-width="1.6"/>']
+    for k, x in enumerate([60, 120, 180, 240]):
+        h = [50, 80, 60, 95][k]
+        b.append(f'<line x1="{x}" y1="150" x2="{x}" y2="{150-h}" stroke="{S}" stroke-width="1" stroke-dasharray="3 3"/>')
+        b.append(f'<rect x="{x-26}" y="{150-h-34}" width="52" height="30" rx="4" fill="#fff" stroke="{S}" stroke-width="1.2"/>')
+        for j in range(3):
+            b.append(f'<line x1="{x-18}" y1="{150-h-26+j*8}" x2="{x+18-j*6}" y2="{150-h-26+j*8}" stroke="{S}" stroke-width="1" opacity=".6"/>')
+        b.append(f'<circle cx="{x}" cy="150" r="6" fill="{F}" stroke="{S}" stroke-width="1.6"/>')
+    b.append(f'<path d="M282 144l10 6-10 6" fill="none" stroke="{S}" stroke-width="1.6"/>')
+    for x in range(40, 290, 20):
+        b.append(f'<line x1="{x}" y1="150" x2="{x}" y2="156" stroke="{S}" stroke-width=".8"/>')
+    return svg("".join(b), title="Línea de tiempo con documentos")
+
+def e_iee():
+    b = []
+    for cx, cy in [(130, 100), (190, 100), (160, 150)]:
+        b.append(f'<circle cx="{cx}" cy="{cy}" r="58" fill="{F}" fill-opacity=".45" stroke="{S}" stroke-width="1.6"/>')
+    b.append(f'<circle cx="160" cy="117" r="6" fill="{S}"/>')
+    for x, y, t in [(96, 82, "I"), (224, 82, "E"), (160, 196, "X")]:
+        b.append(f'<text x="{x}" y="{y}" text-anchor="middle" font-family="Manrope,Arial,sans-serif" font-size="18" font-weight="700" fill="{S}">{t}</text>')
+    return svg("".join(b), title="Investigación, enseñanza y extensión articuladas")
+
+def e_pedagogia():
+    b = [f'<path d="M40 20V200H300" fill="none" stroke="{S}" stroke-width="1.6"/>']
+    data = [120, 300, 760, 1900, 4300, 8200, 11800, 14300, 15900, 16700]
+    pts_d = [(50 + i * 26, 196 - v / 16700 * 160) for i, v in enumerate(data)]
+    exp = [(50 + i * 26, 196 - min(120 * 2.5 ** i, 26000) / 16700 * 160) for i in range(7)]
+    b.append(f'<polyline points="{pts(exp)}" fill="none" stroke="{S}" stroke-width="1.6" stroke-dasharray="5 4"/>')
+    b.append(f'<line x1="50" y1="{196-120/16700*160}" x2="284" y2="{196-(120+593*9)/16700*160}" stroke="{S}" stroke-width="1.2" stroke-dasharray="2 3" opacity=".7"/>')
+    b.append(f'<polyline points="{pts(pts_d)}" fill="none" stroke="{S}" stroke-width="2.4"/>')
+    for x, y in pts_d:
+        b.append(f'<circle cx="{f(x)}" cy="{f(y)}" r="3.6" fill="#fff" stroke="{S}" stroke-width="1.4"/>')
+    return svg("".join(b), title="Crecimiento observado frente a modelos lineal y exponencial")
+
+def e_didacticas():
+    b = []
+    bits = "1010 1111 0011"
+    for g, grp in enumerate(bits.split()):
+        x0 = 40 + g * 88
+        for k, ch in enumerate(grp):
+            b.append(f'<rect x="{x0+k*19}" y="50" width="17" height="26" rx="3" fill="{F if ch=="1" else "#fff"}" stroke="{S}" stroke-width="1.1"/>')
+            b.append(f'<text x="{x0+k*19+8.5}" y="68" text-anchor="middle" font-family="Manrope,Arial,sans-serif" font-size="13" fill="{S}">{ch}</text>')
+        b.append(f'<path d="M{x0+37} 82v40" stroke="{S}" stroke-width="1.2" stroke-dasharray="3 3"/>')
+        hx = "AF3"[g]
+        b.append(f'<rect x="{x0+18}" y="128" width="38" height="44" rx="6" fill="#fff" stroke="{S}" stroke-width="1.6"/>')
+        b.append(f'<text x="{x0+37}" y="158" text-anchor="middle" font-family="Manrope,Arial,sans-serif" font-size="22" font-weight="700" fill="{S}">{hx}</text>')
+    return svg("".join(b), title="Agrupamiento de bits y dígitos hexadecimales")
+
+def e_evaluacion():
+    b = [f'<rect x="70" y="24" width="180" height="196" rx="10" fill="#fff" stroke="{S}" stroke-width="1.4"/>',
+         f'<rect x="130" y="14" width="60" height="22" rx="6" fill="{F}" stroke="{S}" stroke-width="1.2"/>']
+    for i in range(5):
+        y = 62 + i * 32
+        ok = i != 3
+        b.append(f'<rect x="92" y="{y-10}" width="20" height="20" rx="4" fill="{F if ok else "#fff"}" stroke="{S}" stroke-width="1.3"/>')
+        if ok:
+            b.append(f'<path d="M96 {y} l5 5 l8 -10" fill="none" stroke="{S}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>')
+        b.append(f'<line x1="124" y1="{y}" x2="{226 - (i % 3) * 18}" y2="{y}" stroke="{S}" stroke-width="2" stroke-linecap="round" opacity=".5"/>')
+    return svg("".join(b), title="Lista de cotejo de evaluación")
+
+for name, fn in [("estp-metodologia", e_metodologia), ("estp-historia", e_historia), ("estp-iee", e_iee), ("estp-pedagogia", e_pedagogia), ("estp-didacticas", e_didacticas), ("estp-evaluacion", e_evaluacion)]:
+    open(f"{OUT}/{name}.svg", "w").write(fn())
+print("ok estp")

@@ -387,3 +387,11 @@ details.detalle[open] summary::after { transform: rotate(-135deg) translateY(-1p
 .area p.nota-area { margin: 4px 0 0; max-width: 30ch; font-size: 14.5px; font-weight: 600; line-height: 1.4; color: var(--marino-2); }
 .area--azul p.nota-area { color: #2B3F8F; }
 .area--arena p.nota-area { color: var(--arena-tx); }
+
+/* Educación: galería de asignaturas */
+.area--estp1 { background: #F7E9DC; border-color: #EED7C3; }
+.area--estp2 { background: #FBE7DA; border-color: #F2CFBA; }
+.area--estp3 { background: #F6EDDC; border-color: #EADBBE; }
+.area--estp1:hover, .area--estp2:hover, .area--estp3:hover { border-color: #DDB896; }
+.area--estp1 .proyecto__claves li, .area--estp2 .proyecto__claves li, .area--estp3 .proyecto__claves li { color: var(--arena-tx); }
+.lista-trabajos + .ficha__nav { margin-top: 18px; border-top: 1px solid var(--linea); }

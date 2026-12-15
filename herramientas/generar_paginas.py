@@ -178,9 +178,9 @@ PAGINAS = [
          titulo_pag="Educación Superior Tecnológica Profesional",
          desc="Trabajos de la Especialización en Educación Superior Tecnológica Profesional, posgrado binacional Uruguay-Brasil (UTEC, IFSul y UFSM), organizados por unidad curricular.",
          antetitulo="Especialización", h1="Educación Superior Tecnológica Profesional",
-         bajada="Ensayos, investigación, propuestas didácticas y de evaluación elaborados en la especialización, organizados por unidad curricular.",
+         bajada="Ensayos, investigación, propuestas didácticas y de evaluación elaborados en la especialización. Elegí una asignatura para ver sus trabajos.",
          datos=datos([("Posgrado binacional Uruguay-Brasil", "UTEC, IFSul y UFSM"), ("Estado", "En curso, etapa final")]),
-         cuerpo='  <div data-render="grupos" data-coleccion="educacion-tecnologica" data-indice="si"></div>'),
+         cuerpo='  <div class="areas galeria" data-render="galeria-estp"></div>'),
     dict(archivo="uni-mas.html", color="violeta", ilustracion="red-nodos",
          titulo_pag="UNI+: seguimiento académico asistido por IA en Moodle",
          desc="UNI+ es un plugin de Moodle que combina indicadores académicos con asistencia de IA para el seguimiento estudiantil. Labs UniversitarIA (SEGIB), con UTEC, UBA, UFRJ, Universidad de Chile y Universidade da Coruña.",
@@ -227,6 +227,8 @@ for p in PAGINAS:
     r = "../"
     if p["archivo"] == "ciencia-datos.html":
         arriba = migas(r, [("Inicio", "../index.html"), ("Ciencia de Datos e IA", "")])
+    elif p["archivo"] == "educacion-tecnologica.html":
+        arriba = migas(r, [("Inicio", "../index.html"), ("Educación Superior Tecnológica Profesional", "")])
     else:
         arriba = volver(r)
     escribir(p["archivo"], r=r, arriba=arriba, abajo=volver(r),
@@ -245,3 +247,17 @@ for pr in D["ciencia-datos"]["proyectos"]:
              cuerpo=f'  <div class="ficha" data-render="proyecto" data-slug="{pr["slug"]}"></div>',
              arriba=migas(r, [("Inicio", "../../index.html"), ("Ciencia de Datos e IA", "../ciencia-datos.html"), (pr["titulo"], "")]),
              abajo=volver(r, "trabajos/ciencia-datos.html", "Volver a la galería de proyectos"))
+
+# Nivel 3: una página por asignatura de la Especialización
+(RAIZ / "trabajos" / "educacion-tecnologica").mkdir(parents=True, exist_ok=True)
+for gr in D["educacion-tecnologica"]["grupos"]:
+    r = "../../"
+    n = len(gr["trabajos"])
+    escribir(f'educacion-tecnologica/{gr["slug"]}.html', r=r, archivo=f'educacion-tecnologica/{gr["slug"]}.html', color="arena",
+             titulo_pag=gr["titulo"], desc=gr["corto"], h1=gr["titulo"], bajada=gr["corto"],
+             antetitulo='<p class="antetitulo">Asignatura</p>',
+             datos=datos([("Especialización", "Educación Superior Tecnológica Profesional"), ("Trabajos", str(n))]),
+             ilustracion=f'<img src="../../assets/svg/{gr["ilustracion"]}.svg" alt="" width="320" height="240">',
+             cuerpo=f'  <div class="grupo" data-render="asignatura" data-slug="{gr["slug"]}"></div>',
+             arriba=migas(r, [("Inicio", "../../index.html"), ("Educación Superior Tecnológica Profesional", "../educacion-tecnologica.html"), (gr["titulo"], "")]),
+             abajo=volver(r, "trabajos/educacion-tecnologica.html", "Volver a las asignaturas"))
