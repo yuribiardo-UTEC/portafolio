@@ -384,14 +384,37 @@ window.PORTAFOLIO = {
   investigacion: {
     hitos: [
       { estado: "en-desarrollo", titulo: "Preproyecto de investigación", detalle: "Seminario de Metodología I, Especialización en Educación Superior Tecnológica Profesional (UTEC). El primer avance fue aprobado; la siguiente etapa precisa el criterio de cohortes y el contraste entre documentos y entrevistas.", fecha: "2026" },
-      { estado: "presentado", titulo: "Exposición del preproyecto", detalle: "Universidade Federal de Santa Maria (UFSM), Brasil, en el marco de la formación binacional.", fecha: "Octubre de 2026" },
-      { estado: "aceptado", titulo: "Resumen aceptado para las X Jornadas de Formación y Perfeccionamiento Docente", detalle: "UTEC. Ponencia a presentar.", fecha: "22 al 26 de febrero de 2027" }
+      { estado: "presentado", titulo: "Presentación del preproyecto en la UFSM", detalle: "Universidade Federal de Santa Maria (UFSM), Brasil, en el marco de las actividades académicas binacionales de la Especialización.", fecha: "30 de octubre de 2026" },
+      { estado: "aceptado", titulo: "Resumen aceptado como ponencia en las X Jornadas de Formación y Perfeccionamiento Docente", detalle: "UTEC. Ponencia a presentar.", fecha: "22 al 26 de febrero de 2027" }
     ],
     secciones: [
-      { titulo: "Avances", items: [] , vacio: "Acá se agregarán los avances del trabajo de campo y del análisis documental." },
+      { titulo: "Avances", items: [
+        { titulo: "Observaciones documentales preliminares", fecha: "Octubre de 2026", texto: [
+          "El acuerdo interinstitucional de 2018 prevé la continuidad educativa en carreras de grado de la Udelar y de la UTEC y establece el título conjunto desde el 1 de marzo de 2019.",
+          "En febrero de 2026 la UTEC aprobó un plan de navegabilidad del TIM hacia Ingeniería en Mecatrónica, con homologaciones automáticas, otras condicionadas y una trayectoria sugerida de seis semestres.",
+          "La Facultad de Ingeniería publica un documento de reválidas para egresados, cuyo contenido, vigencia y correspondencia con el Plan 2016 aún no se verificaron.",
+          "Todavía no se realizaron entrevistas, por lo que no hay resultados de esa fuente."
+        ] }
+      ], vacio: "Acá se agregarán los avances del trabajo de campo y del análisis documental." },
       { titulo: "Antecedentes", items: [], vacio: "Acá se agregará la síntesis de antecedentes." },
-      { titulo: "Bibliografía", items: [], vacio: "Acá se agregarán las referencias en formato APA 7." },
-      { titulo: "Documentos y presentaciones", items: [], vacio: "Acá se agregarán el preproyecto, el resumen aceptado y las presentaciones." },
+      { titulo: "Bibliografía", items: [
+        { titulo: "Referencias del resumen ampliado", texto: [
+          "Bardin, L. (1986). Análisis de contenido. Akal.",
+          "Facultad de Ingeniería [FING]. (s.f.). Reválidas para Ing. Ind. Mecánica. Universidad de la República.",
+          "Facultad de Ingeniería [FING]. (2025). Plan de estudios de Ingeniería Industrial Mecánica (Expediente 060190-000159-23, versión de mayo de 2025). Universidad de la República.",
+          "Sepúlveda-Egaña, B., y Vergara-Núñez, J. (2023). Trayectorias formativas en la educación superior chilena: un acercamiento al reconocimiento de aprendizajes previos. Revista Iberoamericana de Educación Superior, 14(40), 39-58. https://doi.org/10.22201/iisue.20072872e.2023.40.1544",
+          "Sevilla, M. P., Farías, M., y Weintraub, M. (2014). Articulación de la educación técnico profesional: una contribución para su comprensión y consideración desde la política pública. Calidad en la Educación, (41), 83-117. https://doi.org/10.31619/caledu.n41.61",
+          "Sevilla, M. P., y Montero, P. (2019). El reconocimiento de aprendizajes previos en la Educación Técnica Profesional. La experiencia chilena. Estudios Pedagógicos, 45(1), 7-22. https://doi.org/10.4067/S0718-07052019000100007",
+          "Universidad de la República. (2011). Ordenanza de estudios de grado y otros programas de formación terciaria. Diario Oficial, 19 de setiembre de 2011.",
+          "Universidad de la República y Consejo de Educación Técnico Profesional. (2016). Plan de Estudios del Tecnólogo Industrial Mecánico 2016. Diario Oficial N.º 29.433, 83-87.",
+          "Universidad Tecnológica [UTEC]. (2026). Resolución N.º 49/26: Plan de Navegabilidad del Tecnólogo Industrial Mecánico a Ingeniería en Mecatrónica.",
+          "Universidad Tecnológica [UTEC], Consejo de Educación Técnico Profesional y Universidad de la República. (2018). Acuerdo específico de cooperación: Carrera de Tecnólogo Industrial Mecánico."
+        ] }
+      ], vacio: "Acá se agregarán las referencias en formato APA 7." },
+      { titulo: "Documentos y presentaciones", items: [
+        { estado: "presentado", titulo: "Resumen ampliado del preproyecto", fecha: "Octubre de 2026", texto: "Pregunta, objetivos, marco conceptual, metodología y observaciones documentales preliminares. Eje temático: investigaciones pedagógicas en educación superior.", enlaces: [{ texto: "Ver resumen ampliado (PDF)", url: "assets/docs/investigacion/Biardo_Resumen_ampliado_continuidad_TIM.pdf", tipo: "doc" }] },
+        { estado: "presentado", titulo: "Presentación del preproyecto", fecha: "30 de octubre de 2026, UFSM", texto: "Diapositivas presentadas en la Universidade Federal de Santa Maria: problema, objetivos, marco teórico, metodología y un prototipo ilustrativo de orientador de trayectorias.", enlaces: [{ texto: "Ver presentación (PDF)", url: "assets/docs/investigacion/Biardo_Presentacion_preproyecto_TIM.pdf", tipo: "doc" }, { texto: "Descargar (PPTX)", url: "assets/docs/investigacion/Biardo_Presentacion_preproyecto_TIM.pptx", tipo: "doc" }] }
+      ], vacio: "Acá se agregarán el preproyecto, el resumen aceptado y las presentaciones." },
       { titulo: "Publicaciones", items: [], vacio: "Todavía no hay publicaciones efectivas." }
     ]
   }
