@@ -336,8 +336,7 @@ window.PORTAFOLIO = {
       { texto: "Brief definitivo (PDF)", url: "https://arco-um-caf.github.io/documentos/2026-11-23_brief-arco-definitivo.pdf", tipo: "doc" },
       { texto: "Video de presentación (5:00)", url: "https://arco-um-caf.github.io/assets/video/arco-presentacion.mp4", tipo: "video" },
       { texto: "Demo del MVP (3:49)", url: "https://arco-um-caf.github.io/assets/video/arco-demo-mvp.mp4", tipo: "video" },
-      { texto: "Documentos", url: "https://arco-um-caf.github.io/documentos.html", tipo: "doc" },
-      { texto: "Repositorio", url: "https://github.com/arco-um-caf/arco-um-caf.github.io", tipo: "repo" }
+      { texto: "Documentos", url: "https://arco-um-caf.github.io/documentos.html", tipo: "doc" }
     ]
   },
 
