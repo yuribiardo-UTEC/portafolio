@@ -20,7 +20,7 @@
 window.PORTAFOLIO = {
   persona: {
     nombre: "Yuri Martín Biardo",
-    correo: "yuri.biardo@estudiantes.utec.edu.uy",
+    correo: "yurimartin01@gmail.com",
     linkedin: "https://www.linkedin.com/in/yuri-mart%C3%ADn-biardo-6339a230",
     github: "https://github.com/yuribiardo-UTEC",
     cv: "assets/docs/CV_Yuri_Martin_Biardo.pdf" // ruta relativa a la raíz o URL completa; vacío = se ocultan los botones de CV
