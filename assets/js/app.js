@@ -27,8 +27,8 @@
   function enlaces(arr) {
     if (!arr || !arr.length) return "";
     return '<div class="enlaces">' + arr.map(function (l) {
-      var ext = externo(l.url);
-      return '<a class="enlace" href="' + esc(ruta(l.url)) + '"' + (ext ? ' target="_blank" rel="noopener noreferrer"' : "") + ">" + esc(l.texto) + (ext ? '<span class="sr">(abre en otra pestaña)</span>' : "") + FLECHA + "</a>";
+      var ext = externo(l.url), doc = /\.(pdf|mp4)$/i.test(l.url);
+      return '<a class="enlace" href="' + esc(ruta(l.url)) + '"' + (ext ? ' target="_blank" rel="noopener noreferrer"' : (doc ? ' target="_blank" rel="noopener"' : "")) + ">" + esc(l.texto) + (ext ? '<span class="sr">(abre en otra pestaña)</span>' : "") + FLECHA + "</a>";
     }).join("") + "</div>";
   }
 

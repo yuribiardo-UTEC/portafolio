@@ -261,52 +261,68 @@ window.PORTAFOLIO = {
             estado: "finalizado",
             autoria: "Yuri Martín Biardo",
             descripcion: "Ensayos que dialogan con Saviani, Frigotto y Cury y analizan los cambios normativos introducidos por la Ley 19.889."
-            // Pendiente (no se muestra): documento del trabajo.
           }
         ]
       },
       {
-        titulo: "Investigación, docencia y extensión",
+        titulo: "Investigación, enseñanza y extensión en la ETP",
         trabajos: [
           {
-            titulo: "Logística inversa en Fray Bentos: propuesta de investigación, docencia y extensión",
-            anio: "2026",
+            titulo: "Logística inversa y materiales reciclables en pequeños comercios de Fray Bentos: propuesta articulada para la Educación Técnico Profesional",
+            anio: "Agosto de 2026",
             institucion: "UTEC",
-            marco: "Actividad de nivelación (tarea final)",
+            marco: "Investigación, enseñanza y extensión en la ETP (actividad de nivelación)",
+            estado: "finalizado",
+            autoria: "Yuri Biardo",
+            descripcion: "Diseño de una propuesta que articula investigación, enseñanza y extensión con estudiantes de Ingeniería en Logística de UTEC, comerciantes y trabajadores de recolección y clasificación, sobre un tramo del circuito de materiales reciclables. Es una propuesta de diseño, no una investigación ejecutada.",
+            enlaces: [{ texto: "Informe (PDF)", url: "assets/docs/estp/Logistica_inversa_Fray_Bentos_IEE_ETP.pdf", tipo: "doc" }]
+          }
+        ]
+      },
+      {
+        titulo: "Pedagogía en la ETP",
+        trabajos: [
+          {
+            titulo: "¿Puede una publicación crecer indefinidamente? Matemática, datos y tecnología para analizar críticamente la viralización en redes sociales",
+            anio: "Agosto de 2026",
+            institucion: "UTEC",
+            marco: "Pedagogía en la ETP (trabajo final)",
+            estado: "finalizado",
+            descripcion: "Secuencia de cinco clases organizada según la pedagogía histórico-crítica, a partir de la experiencia docente en Matemática Aplicada en FinEsT. Compara modelos lineales y exponenciales con datos hipotéticos de visualizaciones. Propuesta no implementada.",
+            enlaces: [{ texto: "Informe (PDF)", url: "assets/docs/estp/Viralizacion_redes_Pedagogia_ETP.pdf", tipo: "doc" }]
+          }
+        ]
+      },
+      {
+        titulo: "Didácticas y especificidades en la ETP",
+        trabajos: [
+          {
+            titulo: "Errores, métodos y programas: estadística descriptiva para comparar dos procedimientos de conversión de binario a hexadecimal",
+            anio: "Noviembre de 2026",
+            institucion: "UTEC",
+            marco: "Didácticas y especificidades en la ETP (trabajo final)",
             estado: "finalizado",
             autoria: "Yuri Martín Biardo",
-            descripcion: "Propuesta que integra investigación, enseñanza y extensión con estudiantes de Ingeniería en Logística de UTEC."
-            // Pendiente (no se muestra): documento del trabajo.
+            descripcion: "Planificación de un taller de tres encuentros para 3.º del Bachillerato de Informática (ITS Buceo) que integra Matemática y Programación desde la didáctica histórico-crítica. El taller no se aplicó, por lo que no se informan resultados.",
+            enlaces: [
+              { texto: "Trabajo final (PDF)", url: "assets/docs/estp/Errores_metodos_programas_Didacticas_ETP.pdf", tipo: "doc" },
+              { texto: "Video de presentación", url: "assets/docs/estp/Errores_metodos_programas_video.mp4", tipo: "video" }
+            ]
           }
         ]
       },
       {
-        titulo: "Didáctica",
+        titulo: "Procesos de evaluación en la ETP",
         trabajos: [
           {
-            titulo: "Plan de aula fundamentado en la pedagogía histórico-crítica",
+            titulo: "¿Qué significa saber Matemática en tiempos de inteligencia artificial?",
             anio: "2026",
             institucion: "UTEC",
-            marco: "Didácticas y especificidades en la ETP",
-            estado: "en-desarrollo",
+            marco: "Procesos de evaluación en la ETP (entrega final)",
+            estado: "finalizado",
             autoria: "Yuri Martín Biardo",
-            descripcion: "Trabajo final de la unidad curricular: una propuesta de plan de aula, no aplicada en el aula."
-            // Pendiente (no se muestra): documento del trabajo.
-          }
-        ]
-      },
-      {
-        titulo: "Evaluación",
-        trabajos: [
-          {
-            titulo: "Propuesta de evaluación situada en el Bachillerato de Electrotecnia",
-            anio: "2026",
-            institucion: "UTEC",
-            marco: "Procesos de evaluación en la ETP",
-            estado: "en-desarrollo",
-            autoria: "Yuri Martín Biardo",
-            descripcion: "Propuesta individual trabajada en clase y evaluación final presentada en formato de video académico."
-            // Pendiente (no se muestra): documento y video del trabajo.
+            descripcion: "Video académico sobre la evaluación en Matemática cuando el estudiantado usa inteligencia artificial, a partir de una situación hipotética con datos simulados en 3.º del Bachillerato de Informática.",
+            enlaces: [{ texto: "Ver video", url: "assets/docs/estp/Saber_Matematica_IA_Evaluacion_ETP_video.mp4", tipo: "video" }]
           }
         ]
       }
