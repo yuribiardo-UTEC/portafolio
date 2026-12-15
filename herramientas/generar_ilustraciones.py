@@ -311,3 +311,51 @@ def e_evaluacion():
 for name, fn in [("estp-metodologia", e_metodologia), ("estp-historia", e_historia), ("estp-iee", e_iee), ("estp-pedagogia", e_pedagogia), ("estp-didacticas", e_didacticas), ("estp-evaluacion", e_evaluacion)]:
     open(f"{OUT}/{name}.svg", "w").write(fn())
 print("ok estp")
+
+# =================== Portal de Compras y Almacenes (gris acero) ===================
+def portal():
+    C = "#2F5D6E"; L = "#DCE8EC"; M = "#B9D0D8"; b = []
+    cx, cy, u = 196, 150, 9
+    def iso(x, y, z): return (cx + (x - y) * u * 0.866, cy + (x + y) * u * 0.5 - z * u)
+    # piso
+    b.append(f'<polygon points="{pts([iso(-7,-4,0), iso(7,-4,0), iso(7,3.5,0), iso(-7,3.5,0)])}" fill="{L}" stroke="{C}" stroke-width=".8" opacity=".9"/>')
+    # estantería: dos parantes y tres niveles
+    def parante(x, y):
+        a, c = iso(x, y, 0), iso(x, y, 11)
+        return f'<line x1="{f(a[0])}" y1="{f(a[1])}" x2="{f(c[0])}" y2="{f(c[1])}" stroke="{C}" stroke-width="1.8"/>'
+    for x in (-5, 5):
+        b.append(parante(x, -2))
+    for z in (0.4, 4, 7.6):
+        b.append(f'<polygon points="{pts([iso(-5,-2,z), iso(5,-2,z), iso(5,1,z), iso(-5,1,z)])}" fill="#fff" fill-opacity=".7" stroke="{C}" stroke-width="1"/>')
+    # cajas sobre los niveles
+    def caja(x, y, z, w, d, h, tono):
+        top = [iso(x, y, z+h), iso(x+w, y, z+h), iso(x+w, y+d, z+h), iso(x, y+d, z+h)]
+        izq = [iso(x, y+d, z), iso(x+w, y+d, z), iso(x+w, y+d, z+h), iso(x, y+d, z+h)]
+        der = [iso(x+w, y, z), iso(x+w, y+d, z), iso(x+w, y+d, z+h), iso(x+w, y, z+h)]
+        s = f'<polygon points="{pts(izq)}" fill="{tono}" stroke="{C}" stroke-width=".9"/>'
+        s += f'<polygon points="{pts(der)}" fill="{M}" stroke="{C}" stroke-width=".9"/>'
+        s += f'<polygon points="{pts(top)}" fill="#fff" stroke="{C}" stroke-width=".9"/>'
+        m1, m2 = iso(x+w/2, y, z+h), iso(x+w/2, y+d, z+h)
+        s += f'<line x1="{f(m1[0])}" y1="{f(m1[1])}" x2="{f(m2[0])}" y2="{f(m2[1])}" stroke="{C}" stroke-width=".6" opacity=".7"/>'
+        return s
+    for x, z, w, h in [(-4.5, 0.4, 3, 2.6), (-1, 0.4, 2.4, 3.2), (2, 0.4, 2.6, 2.2), (-4.5, 4, 2.2, 2.4), (-1.8, 4, 3, 3), (2.2, 4, 2.4, 2), (-4, 7.6, 2.6, 2.2), (0, 7.6, 2.2, 2.8)]:
+        b.append(caja(x, -1.6, z, w, 2.2, h, L))
+    for x in (-5, 5):
+        b.append(parante(x, 1))
+    # hoja de solicitud flotante con flecha hacia la estantería
+    dx, dy = 22, 22
+    b.append(f'<rect x="{dx}" y="{dy}" width="70" height="88" rx="6" fill="#fff" stroke="{C}" stroke-width="1.3"/>')
+    b.append(f'<path d="M{dx+52} {dy} v14 h18" fill="none" stroke="{C}" stroke-width="1"/>')
+    for k in range(5):
+        b.append(f'<line x1="{dx+10}" y1="{dy+26+k*11}" x2="{dx+(58 if k % 2 else 46)}" y2="{dy+26+k*11}" stroke="{C}" stroke-width="1.6" stroke-linecap="round" opacity=".55"/>')
+    b.append(f'<circle cx="{dx+60}" cy="{dy+80}" r="11" fill="{M}" stroke="{C}" stroke-width="1.2"/><path d="M{dx+55} {dy+80} l4 4 l7 -8" fill="none" stroke="{C}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>')
+    b.append(f'<path d="M{dx+74} {dy+52} C 130 40, 150 52, 160 70" fill="none" stroke="{C}" stroke-width="1.2" stroke-dasharray="4 4"/><path d="M155 66 l6 6 l1 -8" fill="none" stroke="{C}" stroke-width="1.2"/>')
+    # etapas del proceso
+    for i, x in enumerate([40, 82, 124]):
+        b.append(f'<circle cx="{x}" cy="196" r="9" fill="{"#fff" if i else M}" stroke="{C}" stroke-width="1.3"/>')
+        if i < 2:
+            b.append(f'<line x1="{x+9}" y1="196" x2="{x+33}" y2="196" stroke="{C}" stroke-width="1.2"/>')
+    return svg("".join(b), title="Estantería de almacén y flujo de una solicitud de compra")
+
+open(f"{OUT}/portal-compras.svg", "w").write(portal())
+print("ok portal")
