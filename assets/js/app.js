@@ -32,6 +32,16 @@
     }).join("") + "</div>";
   }
 
+  function reproductor(v) {
+    if (!v || !v.url) return "";
+    return '<figure class="video">' +
+      '<video preload="none" playsinline poster="' + esc(ruta(v.portada || "")) + '" aria-label="' + esc(v.titulo || "Video") + '">' +
+      '<source src="' + esc(ruta(v.url)) + '" type="video/mp4">Tu navegador no puede reproducir este video. <a href="' + esc(ruta(v.url)) + '">Descargalo aquí</a>.</video>' +
+      '<button class="video__play" type="button" aria-label="Reproducir el video' + (v.duracion ? ", " + esc(v.duracion) : "") + '">' +
+      '<span class="video__icono" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>' +
+      (v.duracion ? '<span class="video__duracion">Ver video · ' + esc(v.duracion) + "</span>" : "") + "</button></figure>";
+  }
+
   function trabajo(t) {
     var meta = [estado(t.estado), t.anio && "<span>" + esc(t.anio) + "</span>", t.institucion && "<span>" + esc(t.institucion) + "</span>", t.marco && "<span>" + esc(t.marco) + "</span>"].filter(Boolean).join("");
     var met = t.metricas && t.metricas.length ? '<ul class="metricas">' + t.metricas.map(function (m) { return "<li><b>" + esc(m.valor) + "</b><span>" + esc(m.etiqueta) + "</span></li>"; }).join("") + "</ul>" : "";
@@ -49,7 +59,7 @@
       "<h3>" + esc(t.titulo) + "</h3>" +
       (t.autoria ? '<p class="trabajo__autoria">Autoría: ' + esc(t.autoria) + "</p>" : "") +
       (t.descripcion ? '<p class="trabajo__desc">' + esc(t.descripcion) + "</p>" : "") +
-      met + enlaces(t.enlaces) +
+      met + reproductor(t.video) + enlaces(t.enlaces) +
       det + "</article>";
   }
 
@@ -225,6 +235,13 @@
   document.querySelectorAll("[data-render]").forEach(function (el) {
     var f = render[el.getAttribute("data-render")];
     if (f) f(el);
+  });
+  // Reproductores de video: el botón grande inicia la reproducción y muestra los controles
+  document.querySelectorAll(".video").forEach(function (fig) {
+    var v = fig.querySelector("video"), b = fig.querySelector(".video__play");
+    if (!v || !b) return;
+    b.addEventListener("click", function () { v.controls = true; var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); v.focus(); });
+    v.addEventListener("play", function () { fig.classList.add("video--reproduciendo"); v.controls = true; });
   });
   // Enlaces personales (CV, LinkedIn, GitHub, correo) en toda la página
   render.contacto(document);

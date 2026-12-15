@@ -343,7 +343,8 @@ window.PORTAFOLIO = {
             estado: "finalizado",
             autoria: "Yuri Martín Biardo",
             descripcion: "Video académico sobre la evaluación en Matemática cuando el estudiantado usa inteligencia artificial, a partir de una situación hipotética con datos simulados en 3.º del Bachillerato de Informática.",
-            enlaces: [{ texto: "Ver video", url: "assets/docs/estp/Saber_Matematica_IA_Evaluacion_ETP_video.mp4", tipo: "video" }]
+            // Video incrustado en la página (reproductor con portada)
+            video: { url: "assets/docs/estp/Saber_Matematica_IA_Evaluacion_ETP_video.mp4", portada: "assets/docs/estp/Saber_Matematica_IA_portada.jpg", titulo: "¿Qué significa saber Matemática en tiempos de inteligencia artificial?", duracion: "3 min" }
           }
         ]
       }

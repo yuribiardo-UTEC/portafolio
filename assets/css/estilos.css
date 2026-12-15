@@ -395,3 +395,15 @@ details.detalle[open] summary::after { transform: rotate(-135deg) translateY(-1p
 .area--estp1:hover, .area--estp2:hover, .area--estp3:hover { border-color: #DDB896; }
 .area--estp1 .proyecto__claves li, .area--estp2 .proyecto__claves li, .area--estp3 .proyecto__claves li { color: var(--arena-tx); }
 .lista-trabajos + .ficha__nav { margin-top: 18px; border-top: 1px solid var(--linea); }
+
+/* Reproductor de video incrustado */
+.video { position: relative; margin: 18px 0 4px; border-radius: 10px; overflow: hidden; background: var(--marino); aspect-ratio: 16 / 9; max-width: 880px; box-shadow: 0 1px 0 var(--linea); }
+.video video { width: 100%; height: 100%; display: block; object-fit: cover; background: var(--marino); }
+.video__play { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; border: 0; padding: 0; cursor: pointer; background: rgba(18,26,59,.18); color: #fff; font: 700 16px var(--fuente); transition: background .2s; }
+.video__play:hover { background: rgba(18,26,59,.28); }
+.video__icono { display: grid; place-items: center; width: 84px; height: 84px; border-radius: 50%; background: var(--electrico); box-shadow: 0 6px 24px rgba(18,56,255,.35); transition: transform .2s ease; }
+.video__icono svg { width: 36px; height: 36px; margin-left: 5px; }
+.video__play:hover .video__icono, .video__play:focus-visible .video__icono { transform: scale(1.07); }
+.video__duracion { position: absolute; left: 16px; bottom: 16px; background: rgba(18,26,59,.9); padding: 6px 14px; border-radius: 999px; font-size: 14px; }
+.video--reproduciendo .video__play { display: none; }
+@media (max-width: 760px) { .video__icono { width: 60px; height: 60px; } .video__icono svg { width: 26px; height: 26px; } .video__duracion { left: 10px; bottom: 10px; font-size: 12px; padding: 4px 10px; } }
