@@ -422,3 +422,24 @@ details.detalle[open] summary::after { transform: rotate(-135deg) translateY(-1p
   .area--ancha { grid-template-columns: 1fr; padding: 24px 22px; }
   .area--ancha .area__ilustracion { order: -1; max-width: 240px; margin: -6px -4px 0 0; }
 }
+
+/* =========================================================
+   Movimiento sutil: retrato e ilustraciones
+   Usa la propiedad "translate" para no interferir con los
+   efectos de hover que usan "transform". Se desactiva con
+   prefers-reduced-motion (regla general más arriba).
+   ========================================================= */
+@media (prefers-reduced-motion: no-preference) {
+  .retrato img { animation: flotar 7s ease-in-out 1.2s infinite; }
+  .retrato__bloque { animation: bloque .9s .25s cubic-bezier(.2,.7,.2,1) both, flotar-inverso 7s ease-in-out 1.2s infinite; }
+  .area__ilustracion, .cabecera img { animation: flotar-suave 8s ease-in-out infinite; }
+  .area:nth-child(2) .area__ilustracion { animation-delay: -2s; }
+  .area:nth-child(3) .area__ilustracion { animation-delay: -4s; }
+  .area:nth-child(4) .area__ilustracion { animation-delay: -6s; }
+  .area:nth-child(5) .area__ilustracion { animation-delay: -1s; }
+  .area:nth-child(6) .area__ilustracion { animation-delay: -3s; }
+  .area--ancha .area__ilustracion { animation-delay: -5s; }
+}
+@keyframes flotar { 0%, 100% { translate: 0 0; } 50% { translate: 0 -7px; } }
+@keyframes flotar-inverso { 0%, 100% { translate: 0 0; } 50% { translate: 3px 3px; } }
+@keyframes flotar-suave { 0%, 100% { translate: 0 0; rotate: 0deg; } 50% { translate: 0 -6px; rotate: .6deg; } }
