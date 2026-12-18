@@ -443,3 +443,16 @@ details.detalle[open] summary::after { transform: rotate(-135deg) translateY(-1p
 @keyframes flotar { 0%, 100% { translate: 0 0; } 50% { translate: 0 -7px; } }
 @keyframes flotar-inverso { 0%, 100% { translate: 0 0; } 50% { translate: 3px 3px; } }
 @keyframes flotar-suave { 0%, 100% { translate: 0 0; rotate: 0deg; } 50% { translate: 0 -6px; rotate: .6deg; } }
+
+/* Tarjeta con dos acciones (ARCO): toda la tarjeta lleva al sitio; el carrusel es un botón aparte */
+.area--doble { cursor: pointer; }
+.area__acciones { margin-top: auto; padding-top: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.area__acciones .area__ir { margin-top: 0; padding-top: 0; text-decoration: none; }
+.area__principal::after { content: ""; position: absolute; inset: 0; border-radius: var(--r-tarjeta); }
+.area__principal:focus-visible { outline: none; }
+.area__principal:focus-visible::after { outline: 3px solid var(--electrico); outline-offset: 3px; }
+.area:hover .area__principal svg { transform: translateX(3px); }
+.area__secundario { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 6px; font-size: 14.5px; font-weight: 700; color: var(--verde-tx); text-decoration: none; background: rgba(255,255,255,.8); border: 1px solid var(--verde-borde); border-radius: 999px; padding: 6px 12px; }
+.area__secundario::before { content: ""; width: 13px; height: 13px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 3h9v10H1zM11 4h2v8h-2zM14 5h1v6h-1z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 3h9v10H1zM11 4h2v8h-2zM14 5h1v6h-1z'/%3E%3C/svg%3E") center / contain no-repeat; }
+.area__secundario:hover { background: #fff; border-color: #93CFAA; color: var(--verde-tx); }
+.area__acciones .area__ir { order: 0; }
