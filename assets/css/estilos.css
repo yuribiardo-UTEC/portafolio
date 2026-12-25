@@ -456,3 +456,7 @@ details.detalle[open] summary::after { transform: rotate(-135deg) translateY(-1p
 .area__secundario::before { content: ""; width: 13px; height: 13px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 3h9v10H1zM11 4h2v8h-2zM14 5h1v6h-1z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 3h9v10H1zM11 4h2v8h-2zM14 5h1v6h-1z'/%3E%3C/svg%3E") center / contain no-repeat; }
 .area__secundario:hover { background: #fff; border-color: #93CFAA; color: var(--verde-tx); }
 .area__acciones .area__ir { order: 0; }
+
+/* ORCID: botón discreto con el ícono oficial iD */
+.boton--orcid { gap: 8px; }
+.boton--orcid .icono-orcid { width: 20px; height: 20px; flex: none; }
