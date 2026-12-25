@@ -19,7 +19,7 @@
 
 window.PORTAFOLIO = {
   persona: {
-    nombre: "Yuri Martín Biardo",
+    nombre: "Yuri Martín Biardo Timote",
     correo: "yurimartin01@gmail.com",
     linkedin: "https://www.linkedin.com/in/yuri-mart%C3%ADn-biardo-6339a230",
     orcid: "https://orcid.org/0009-0006-6113-1727",

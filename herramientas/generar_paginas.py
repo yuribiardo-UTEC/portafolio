@@ -15,13 +15,13 @@ PLANTILLA = """<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{titulo_pag} · Yuri Martín Biardo</title>
+<title>{titulo_pag} · Yuri Martín Biardo Timote</title>
 <meta name="description" content="{desc}">
-<meta name="author" content="Yuri Martín Biardo">
+<meta name="author" content="Yuri Martín Biardo Timote">
 <link rel="canonical" href="{url}trabajos/{archivo}">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="es_UY">
-<meta property="og:title" content="{titulo_pag} · Yuri Martín Biardo">
+<meta property="og:title" content="{titulo_pag} · Yuri Martín Biardo Timote">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{url}trabajos/{archivo}">
 <meta property="og:image" content="{url}assets/img/og.png">
@@ -34,7 +34,7 @@ PLANTILLA = """<!DOCTYPE html>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
 <header class="encabezado">
   <div class="contenedor">
-    <a class="monograma" href="{r}index.html" aria-label="Yuri Martín Biardo, inicio">YMB</a>
+    <a class="monograma" href="{r}index.html" aria-label="Yuri Martín Biardo Timote, inicio">YMB</a>
     <nav class="nav" aria-label="Principal">
       <a href="{r}index.html">Inicio</a>
       <a href="{r}index.html#proyectos" aria-current="page">Proyectos</a>
@@ -64,7 +64,7 @@ PLANTILLA = """<!DOCTYPE html>
 <footer class="pie">
   <div class="contenedor">
     <span>Montevideo, Uruguay.</span>
-    <span>Yuri Martín Biardo, <span data-anio>2026</span></span>
+    <span>Yuri Martín Biardo Timote, <span data-anio>2026</span></span>
   </div>
 </footer>
 <script src="{r}assets/js/datos.js"></script>
@@ -261,3 +261,10 @@ for gr in D["educacion-tecnologica"]["grupos"]:
              cuerpo=f'  <div class="grupo" data-render="asignatura" data-slug="{gr["slug"]}"></div>',
              arriba=migas(r, [("Inicio", "../../index.html"), ("Educación Superior Tecnológica Profesional", "../educacion-tecnologica.html"), (gr["titulo"], "")]),
              abajo=volver(r, "trabajos/educacion-tecnologica.html", "Volver a las asignaturas"))
+
+# Mapa del sitio para buscadores: portada y páginas de /trabajos
+paginas = [URL] + [URL + p.relative_to(RAIZ).as_posix() for p in sorted((RAIZ / "trabajos").rglob("*.html"))]
+(RAIZ / "sitemap.xml").write_text(
+    '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    + "".join(f"  <url><loc>{u}</loc></url>\n" for u in paginas) + "</urlset>\n", encoding="utf-8")
+print("generado sitemap.xml:", len(paginas), "páginas")

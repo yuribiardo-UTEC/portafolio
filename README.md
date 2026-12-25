@@ -1,4 +1,4 @@
-# Portafolio académico de Yuri Martín Biardo
+# Portafolio académico de Yuri Martín Biardo Timote
 
 Sitio estático publicado con GitHub Pages:
 https://yuribiardo-utec.github.io/portafolio/
@@ -90,3 +90,8 @@ Editá el texto en ese archivo y volvé a correrlo. No hace falta para agregar t
 1. Agregá la colección en `datos.js`.
 2. Agregá la página en la lista `PAGINAS` de `herramientas/generar_paginas.py` y corré el script.
 3. Agregá una tarjeta en `index.html`, copiando una de las cuatro existentes (`area--azul`, `area--arena`, `area--violeta`, `area--verde`).
+
+## Identidad y buscadores
+
+- Los datos estructurados (`Person`, con `sameAs` a ORCID y LinkedIn) están en el `<head>` de `index.html`. Si cambia el cargo o un perfil, actualizalos ahí.
+- `sitemap.xml` se genera al correr `python3 herramientas/generar_paginas.py`.
