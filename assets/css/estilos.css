@@ -458,5 +458,7 @@ details.detalle[open] summary::after { transform: rotate(-135deg) translateY(-1p
 .area__acciones .area__ir { order: 0; }
 
 /* ORCID: botón discreto con el ícono oficial iD */
-.boton--orcid { gap: 8px; }
-.boton--orcid .icono-orcid { width: 20px; height: 20px; flex: none; }
+.boton--orcid { gap: 9px; color: var(--marino); background: transparent; border-color: #C9CCD6; padding-inline: 20px 24px; }
+.boton--orcid:hover { color: var(--marino); background: #F6FAEC; border-color: #A6CE39; }
+.boton--orcid:focus-visible { outline-color: #A6CE39; }
+.boton--orcid .icono-orcid { width: 18px; height: 18px; flex: none; margin: -2px 0; }
