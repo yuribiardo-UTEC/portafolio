@@ -397,7 +397,8 @@ window.PORTAFOLIO = {
           "Todavía no se realizaron entrevistas, por lo que no hay resultados de esa fuente."
         ] }
       ], vacio: "Acá se agregarán los avances del trabajo de campo y del análisis documental." },
-      { titulo: "Antecedentes", items: [], vacio: "Acá se agregará la síntesis de antecedentes." },
+      /* Sección oculta hasta tener la síntesis de antecedentes. Para mostrarla, cargar "items" y quitar este comentario:
+      { titulo: "Antecedentes", items: [], vacio: "Acá se agregará la síntesis de antecedentes." }, */
       { titulo: "Bibliografía", items: [
         { titulo: "Referencias del resumen ampliado", texto: [
           "Bardin, L. (1986). Análisis de contenido. Akal.",
