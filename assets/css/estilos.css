@@ -462,3 +462,10 @@ details.detalle[open] summary::after { transform: rotate(-135deg) translateY(-1p
 .boton--orcid:hover { color: var(--marino); background: #F6FAEC; border-color: #A6CE39; }
 .boton--orcid:focus-visible { outline-color: #A6CE39; }
 .boton--orcid .icono-orcid { width: 18px; height: 18px; flex: none; margin: -2px 0; }
+
+/* ---------- Caso: Portal de Compras y Almacenes ---------- */
+.cabecera--acero { background: #E3ECEF; border-color: #CADADF; }
+.captura { margin: 20px 0 6px; }
+.captura img { width: 100%; height: auto; border: 1px solid var(--linea); border-radius: var(--r-tarjeta); }
+.captura figcaption { font-size: 14.5px; color: var(--gris); margin-top: 8px; }
+.aviso--acero { border-left-color: #2F5D6E; }
