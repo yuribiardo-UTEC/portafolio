@@ -243,7 +243,7 @@ window.PORTAFOLIO = {
         titulo: "Metodología de la investigación",
         slug: "metodologia-investigacion",
         ilustracion: "estp-metodologia",
-        corto: "Preproyecto de investigación sobre la continuidad del Tecnólogo Industrial Mecánico hacia carreras de grado.",
+        corto: "Proyecto de investigación aceptado sobre la continuidad del Tecnólogo Industrial Mecánico hacia carreras de grado.",
         trabajos: [
           {
             titulo: "Posibilidades de continuidad hacia carreras de grado desde el Tecnólogo Industrial Mecánico: configuración formal y legibilidad para sus egresados (2017–2026)",
@@ -252,7 +252,7 @@ window.PORTAFOLIO = {
             marco: "Seminario de Metodología I",
             estado: "en-desarrollo",
             autoria: "Yuri Martín Biardo",
-            descripcion: "Preproyecto de investigación sobre la articulación entre la titulación de tecnólogo y las carreras de grado. Tiene su propia página, con el estado de cada avance.",
+            descripcion: "Investigación sobre la articulación entre la titulación de tecnólogo y las carreras de grado. El proyecto fue aceptado el 30 de diciembre de 2026, con tutoría del Dr. Marcelo Ubal, y se desarrollará durante 2027. Tiene su propia página, con el estado de cada avance.",
             enlaces: [{ texto: "Ver la investigación", url: "trabajos/investigacion.html", tipo: "sitio" }]
           }
         ]
@@ -384,9 +384,11 @@ window.PORTAFOLIO = {
      ============================================================ */
   investigacion: {
     hitos: [
-      { estado: "en-desarrollo", titulo: "Preproyecto de investigación", detalle: "Seminario de Metodología I, Especialización en Educación Superior Tecnológica Profesional (UTEC). El primer avance fue aprobado; la siguiente etapa precisa el criterio de cohortes y el contraste entre documentos y entrevistas.", fecha: "2026" },
+      { estado: "finalizado", titulo: "Preproyecto de investigación", detalle: "Seminario de Metodología I, Especialización en Educación Superior Tecnológica Profesional (UTEC). El primer avance fue aprobado.", fecha: "2026" },
       { estado: "presentado", titulo: "Presentación del preproyecto en la UFSM", detalle: "Universidade Federal de Santa Maria (UFSM), Brasil, en el marco de las actividades académicas binacionales de la Especialización.", fecha: "30 de octubre de 2026" },
-      { estado: "aceptado", titulo: "Resumen aceptado como ponencia en las X Jornadas de Formación y Perfeccionamiento Docente", detalle: "UTEC. Ponencia a presentar.", fecha: "22 al 26 de febrero de 2027" }
+      { estado: "aceptado", titulo: "Proyecto de investigación aceptado", detalle: "Especialización en Educación Superior Tecnológica Profesional (UTEC). Tutor asignado: Dr. Marcelo Ubal, doctor en Educación.", fecha: "30 de diciembre de 2026" },
+      { estado: "aceptado", titulo: "Resumen aceptado como ponencia en las X Jornadas de Formación y Perfeccionamiento Docente", detalle: "UTEC. Ponencia a presentar.", fecha: "22 al 26 de febrero de 2027" },
+      { estado: "en-desarrollo", titulo: "Desarrollo de la investigación", detalle: "Se desarrollará durante 2027, con tutoría del Dr. Marcelo Ubal. La finalización está prevista para el 30 de julio de 2027.", fecha: "2027" }
     ],
     secciones: [
       { titulo: "Avances", items: [

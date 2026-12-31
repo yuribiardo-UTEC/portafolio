@@ -142,6 +142,8 @@ p { margin: 0 0 1em; }
 .cabecera--marino { background: var(--marino); border-color: var(--marino); color: #fff; grid-template-columns: 1fr; padding: 48px 44px; }
 .cabecera--marino p { color: #C9CEE3; }
 .cabecera--marino .antetitulo { color: #8EA3FF; }
+.cabecera--marino .datos-clave { color: #C9CEE3; justify-content: flex-start; }
+.cabecera--marino .datos-clave b { color: #fff; }
 
 .datos-clave { display: flex; flex-wrap: wrap; gap: 10px 28px; margin: 22px 0 0; padding: 0; list-style: none; font-size: 15.5px; color: var(--marino-2); }
 .datos-clave b { color: var(--marino); font-weight: 700; }
@@ -210,7 +212,7 @@ details.detalle[open] summary::after { transform: rotate(-135deg) translateY(-1p
 .linea-estado li::before { content: ""; position: absolute; left: -8px; top: 6px; width: 14px; height: 14px; border-radius: 50%; background: var(--papel); border: 3px solid var(--electrico); }
 .linea-estado h3 { font-size: 20px; letter-spacing: -0.02em; margin: 6px 0 4px; }
 .linea-estado p { color: var(--marino-2); margin: 0; max-width: 66ch; }
-.leyenda { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 6px 0 0; }
+.leyenda { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 6px 0 0; }
 .leyenda div { background: #fff; border: 1px solid var(--linea); border-radius: var(--r-tarjeta); padding: 16px 18px; font-size: 15px; color: var(--marino-2); }
 .leyenda div .estado { margin-bottom: 8px; }
 

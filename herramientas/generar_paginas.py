@@ -156,9 +156,10 @@ INV_CUERPO = """
     <h2 id="h-estado">Estado del trabajo</h2>
     <p class="grupo__nota">Cada instancia se marca según su estado real.</p>
     <div class="leyenda">
-      <div><span class="estado estado--en-desarrollo">En desarrollo</span><br>Trabajo en elaboración, todavía sin instancia externa.</div>
+      <div><span class="estado estado--finalizado">Finalizado</span><br>Etapa cerrada y aprobada.</div>
+      <div><span class="estado estado--en-desarrollo">En desarrollo</span><br>Trabajo en elaboración.</div>
       <div><span class="estado estado--presentado">Presentado</span><br>Expuesto en una instancia académica, sin publicación asociada.</div>
-      <div><span class="estado estado--aceptado">Aceptado</span><br>Resumen o ponencia aceptada, pendiente de presentación.</div>
+      <div><span class="estado estado--aceptado">Aceptado</span><br>Proyecto, resumen o ponencia aceptada por una instancia académica.</div>
       <div><span class="estado estado--publicado">Publicado</span><br>Publicación efectiva, con referencia completa.</div>
     </div>
     <div style="margin-top:28px" data-render="hitos"></div>
@@ -197,10 +198,10 @@ PAGINAS = [
          cuerpo=ARCO_CUERPO),
     dict(archivo="investigacion.html", color="marino", ilustracion="",
          titulo_pag="Del Tecnólogo Industrial Mecánico al grado universitario",
-         desc="Investigación en curso: posibilidades de continuidad hacia carreras de grado desde el Tecnólogo Industrial Mecánico (2017–2026).",
+         desc="Investigación en curso: posibilidades de continuidad hacia carreras de grado desde el Tecnólogo Industrial Mecánico (2017–2026). Proyecto aceptado, con tutoría del Dr. Marcelo Ubal; finalización prevista el 30 de julio de 2027.",
          antetitulo="Investigación en curso", h1="Del Tecnólogo Industrial Mecánico al grado universitario",
          bajada="«Posibilidades de continuidad hacia carreras de grado desde el Tecnólogo Industrial Mecánico: configuración formal y legibilidad para sus egresados (2017–2026)». Especialización en Educación Superior Tecnológica Profesional, UTEC.",
-         datos="", cuerpo=INV_CUERPO),
+         datos=datos([("Tutoría", "Dr. Marcelo Ubal, doctor en Educación"), ("Proyecto aceptado", "30 de diciembre de 2026"), ("Finalización prevista", "30 de julio de 2027")]), cuerpo=INV_CUERPO),
 ]
 
 import json, subprocess
